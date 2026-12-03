@@ -1,12 +1,2270 @@
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+local Library = (function()
 --[[
- .____                  ________ ___.    _____                           __                
- |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
- |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
- |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
- |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
-         \/          \/         \/    \/                \/     \/     \/                   
-          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
+	User Interface Library
+	Made by Late - mobile patched (fwter)
+]]
+local GetService = game.GetService
+local Connect = game.Loaded.Connect
+local Wait = game.Loaded.Wait
+local Clone = game.Clone
+local Destroy = game.Destroy
+if (not game:IsLoaded()) then
+	local Loaded = game.Loaded
+	Loaded.Wait(Loaded);
+end
 
-]]--
+local Setup = {
+	Keybind = Enum.KeyCode.LeftControl,
+	Transparency = 0.2,
+	ThemeMode = "Dark",
+	Size = nil,
+}
 
-if  not game:IsLoaded() then game.Loaded:Wait();end local v0=(function() local v107=game.GetService;local v108=game.Loaded.Connect;local v109=game.Loaded.Wait;local v110=game.Clone;local v111=game.Destroy;if  not game:IsLoaded() then local v677=game.Loaded;v677.Wait(v677);end local v112={Keybind=Enum.KeyCode.LeftControl,Transparency=0.2,ThemeMode="Dark",Size=nil};local v113={Primary=Color3.fromRGB(48,48,52),Secondary=Color3.fromRGB(58,58,62),Component=Color3.fromRGB(68,68,74),Interactables=Color3.fromRGB(78,78,84),Tab=Color3.fromRGB(210,210,214),Title=Color3.fromRGB(235,235,238),Description=Color3.fromRGB(180,180,186),Shadow=Color3.fromRGB(20,20,22),Outline=Color3.fromRGB(90,90,96),Icon=Color3.fromRGB(220,220,224)};local v114,v115=nil;local v116=v107(game,"Players").LocalPlayer;local v117={Insert=v107(game,"InsertService"),Tween=v107(game,"TweenService"),Run=v107(game,"RunService"),Input=v107(game,"UserInputService")};local v118={Mouse=v116:GetMouse(),GUI=v116.PlayerGui};local function v119(v454) return (v454.UserInputType==Enum.UserInputType.MouseButton1) or (v454.UserInputType==Enum.UserInputType.Touch) ;end local function v120(v455) return (v455.UserInputType==Enum.UserInputType.MouseMovement) or (v455.UserInputType==Enum.UserInputType.Touch) ;end local v121=function(v456,v457,v458,v459) local v460,v461;if v459 then v460,v461=v459['EasingStyle'],v459['EasingDirection'];else v460,v461=Enum.EasingStyle.Sine,Enum.EasingDirection.Out;end return v117.Tween:Create(v456,TweenInfo.new(v457,v460,v461),v458):Play();end;local v122=function(v462,v463) for v678,v679 in next,v463 do v462[v678]=v679;end return v462;end;local v123=function(v464,v465) return UDim2.new(v464.X.Scale * v465 ,v464.X.Offset * v465 ,v464.Y.Scale * v465 ,v464.Y.Offset * v465 );end;local v124=function(v466,v467,v468) v468=v468 or v112.ThemeMode ;if (v468=="Light") then return Color3.fromRGB((v466.R * 255) -v467 ,(v466.G * 255) -v467 ,(v466.B * 255) -v467 );else return Color3.fromRGB((v466.R * 255) + v467 ,(v466.G * 255) + v467 ,(v466.B * 255) + v467 );end end;local v125=function(v469) if  not v469 then return;end local v470,v471,v472,v473;local function v474(v681) local v682=v681.Position-v472 ;v469.Position=UDim2.new(v473.X.Scale,v473.X.Offset + v682.X ,v473.Y.Scale,v473.Y.Offset + v682.Y );end v108(v469.InputBegan,function(v684) if (v119(v684) and  not v114) then v470=true;v472=v684.Position;v473=v469.Position;v108(v684.Changed,function() if (v684.UserInputState==Enum.UserInputState.End) then v470=false;end end);end end);v108(v469.InputChanged,function(v685) if (v120(v685) and  not v114) then v471=v685;end end);v108(v117.Input.InputChanged,function(v686) if ((v686==v471) and v470 and  not v114) then v474(v686);end end);end;Resizing={TopLeft={X=Vector2.new( -1,0),Y=Vector2.new(0, -1)},TopRight={X=Vector2.new(1,0),Y=Vector2.new(0, -1)},BottomLeft={X=Vector2.new( -1,0),Y=Vector2.new(0,1)},BottomRight={X=Vector2.new(1,0),Y=Vector2.new(0,1)}};function Resizeable(v475,v476,v477) task.spawn(function() local v687,v688,v689=nil,nil,nil;if (v475 and v475:FindFirstChild("Resize")) then local v933=v475:FindFirstChild("Resize");for v963,v964 in next,v933:GetChildren() do v108(v964.InputBegan,function(v1015) if v119(v1015) then v114=v964;v687=Vector2.new(v1015.Position.X,v1015.Position.Y);v688=v475.AbsoluteSize;v689=v475.Position;end end);v108(v964.InputEnded,function(v1016) if v119(v1016) then v114=nil;end end);end end local v690=function(v851) if (v114 and v687 and v688 and v689 and (v475:FindFirstChild("Resize")[v114.Name]==v114)) then local v965=Resizing[v114.Name];local v966=Vector2.new(v688.X + (v851.X * v965.X.X) ,v688.Y + (v851.Y * v965.Y.Y) );v966=Vector2.new(math.clamp(v966.X,v476.X,v477.X),math.clamp(v966.Y,v476.Y,v477.Y));local v967=Vector2.new(v475.AnchorPoint.X * v688.X ,v475.AnchorPoint.Y * v688.Y );local v968=Vector2.new(v475.AnchorPoint.X * v966.X ,v475.AnchorPoint.Y * v966.Y );local v969=v968-v967 ;v475.Size=UDim2.new(0,v966.X,0,v966.Y);v475.Position=UDim2.new(v689.X.Scale,v689.X.Offset + (v969.X * v965.X.X) ,v689.Y.Scale,v689.Y.Offset + (v969.Y * v965.Y.Y) );end end;v108(v117.Input.InputChanged,function(v852) if (v114 and v120(v852)) then local v972=Vector2.new(v852.Position.X,v852.Position.Y);v690(v972-v687 );end end);end);end if identifyexecutor then Screen=v117.Insert:LoadLocalAsset("rbxassetid://18490507748");local v691,v692=pcall(function() return loadstring(game:HttpGet("https://raw.githubusercontent.com/lxte/lates-lib/main/Assets/Blur.lua"))();end);v115=(v691 and v692) or {new=function() return {root=Instance.new("Folder")};end} ;else Screen=script.Parent;v115={new=function() return {root=Instance.new("Folder")};end};end Screen.Main.Visible=false;xpcall(function() Screen.Parent=game.CoreGui;end,function() Screen.Parent=v118.GUI;end);local v127={};local v128={};local v129=Screen:FindFirstChild("Components");local v130={};local v131={Sections={},Tabs={}};v127.Open=function(v482,v483,v484,v485) local v486=(v485 and v483.Size) or v112.Size ;local v487=v123(v486,1.1);local v488=v483:FindFirstChildOfClass("UIStroke");v122(v488,{Transparency=1});v122(v483,{Size=v487,GroupTransparency=1,Visible=true});v121(v488,0.25,{Transparency=0.5});v121(v483,0.25,{Size=v486,GroupTransparency=v484 or 0 });end;v127.Close=function(v489,v490) local v491=v490.Size;local v492=v123(v491,1.1);local v493=v490:FindFirstChildOfClass("UIStroke");v122(v490,{Size=v491});v121(v493,0.25,{Transparency=1});v121(v490,0.25,{Size=v492,GroupTransparency=1});task.wait(0.25);v490.Size=v491;v490.Visible=false;end;v127.Component=function(v496,v497,v498) v108(v497.InputBegan,function() if v498 then v121(v497,0.25,{Transparency=0.85});else v121(v497,0.25,{BackgroundColor3=v124(v113.Component,5,v112.ThemeMode)});end end);v108(v497.InputEnded,function() if v498 then v121(v497,0.25,{Transparency=1});else v121(v497,0.25,{BackgroundColor3=v113.Component});end end);end;v130.CreateWindow=function(v499,v500) local v501=v110(Screen:WaitForChild("Main"));local v502=v501:FindFirstChild("Sidebar");local v503=v501:FindFirstChild("Main");local v504=v501:FindFirstChild("BackgroundShadow");local v505=v502:FindFirstChild("Tab");local v506={};local v507={};local v508=true;local v509=false;local v510=false;for v694,v695 in next,v501:GetDescendants() do if (v695.Name:find("Example") and  not v507[v695.Name]) then v507[v695.Name]=v695;end end v125(v501);local v511=(v117.Input.TouchEnabled and Vector2.new(320,240)) or Vector2.new(411,271) ;Resizeable(v501,v511,Vector2.new(8999999488,8999999488));v112.Transparency=v500.Transparency or 0 ;v112.Size=v500.Size;v112.ThemeMode=v500.Theme or "Dark" ;if v500.Blurring then v128[v500.Title]=v115.new(v501,5);v510=true;end if v500.MinimizeKeybind then v112.Keybind=v500.MinimizeKeybind;end local v516=Instance.new("ScreenGui");v516.Name="fwter_restore_bubble";v516.ResetOnSpawn=false;v516.IgnoreGuiInset=true;v516.ZIndexBehavior=Enum.ZIndexBehavior.Sibling;v516.DisplayOrder=999;v516.Enabled=false;xpcall(function() v516.Parent=game:GetService("CoreGui");end,function() v516.Parent=v118.GUI;end);local v524=Instance.new("ImageButton");v524.Name="Restore";v524.AnchorPoint=Vector2.new(0.5,0.5);v524.Position=UDim2.new(1, -48,0.5,0);v524.Size=UDim2.fromOffset(54,54);v524.BackgroundColor3=Color3.fromRGB(70,70,76);v524.AutoButtonColor=true;v524.Image="";v524.Parent=v516;local v533=Instance.new("UICorner");v533.CornerRadius=UDim.new(1,0);v533.Parent=v524;local v536=Instance.new("UIStroke");v536.Color=Color3.fromRGB(160,160,168);v536.Thickness=1.5;v536.Parent=v524;local v540=Instance.new("ImageLabel");v540.BackgroundTransparency=1;v540.AnchorPoint=Vector2.new(0.5,0.5);v540.Position=UDim2.fromScale(0.5,0.5);v540.Size=UDim2.fromOffset(28,28);v540.Image="rbxassetid://7733960981";v540.ImageColor3=Color3.fromRGB(230,230,234);v540.Parent=v524;do local v699,v700,v701;v524.InputBegan:Connect(function(v856) if v119(v856) then v699=true;v700=v856.Position;v701=v524.Position;v856.Changed:Connect(function() if (v856.UserInputState==Enum.UserInputState.End) then v699=false;end end);end end);v117.Input.InputChanged:Connect(function(v857) if (v699 and v120(v857)) then local v975=v857.Position-v700 ;v524.Position=UDim2.new(v701.X.Scale,v701.X.Offset + v975.X ,v701.Y.Scale,v701.Y.Offset + v975.Y );end end);end local function v548() local v702={Close="rbxassetid://7743878857",Minimize="rbxassetid://7733717447",Maximize="rbxassetid://7733774602"};for v858,v859 in next,v502.Top.Buttons:GetChildren() do if (v859:IsA("GuiButton") or v859:IsA("Frame")) then local v977=v859.Name;local v978=v702[v977];if v978 then local v1025=v859:FindFirstChildWhichIsA("ImageLabel",true) or v859:FindFirstChildWhichIsA("ImageButton",true) ;if v1025 then v1025.Image=v978;v1025.ImageColor3=v113.Icon;elseif v859:IsA("ImageButton") then v859.Image=v978;v859.ImageColor3=v113.Icon;end if v859:IsA("GuiObject") then pcall(function() v859.BackgroundColor3=v113.Component;end);end end end end pcall(function() v501.BackgroundColor3=v113.Primary;if v503 then v503.BackgroundColor3=v113.Secondary;end end);end v548();local function v549(v703) v516.Enabled=(v703 and true) or false ;end local v550=function() if v508 then if (v510 and v128[v500.Title] and v128[v500.Title].root) then v128[v500.Title].root.Parent=nil;end v508=false;v127:Close(v501);v501.Visible=false;v549(false);else v127:Open(v501,v112.Transparency);v508=true;v549(false);if (v510 and v128[v500.Title] and v128[v500.Title].root) then v128[v500.Title].root.Parent=workspace.CurrentCamera;end end end;local v551=function() v508=false;v501.Visible=false;if (v510 and v128[v500.Title] and v128[v500.Title].root) then v128[v500.Title].root.Parent=nil;end v549(true);end;local v552=function() if (v508 and v501.Visible) then return;end v127:Open(v501,v112.Transparency);v508=true;v549(false);if (v510 and v128[v500.Title] and v128[v500.Title].root) then v128[v500.Title].root.Parent=workspace.CurrentCamera;end end;do local v706;v524.InputBegan:Connect(function(v862) if v119(v862) then v706=v862.Position;end end);v524.InputEnded:Connect(function(v863) if (v119(v863) and v706) then local v982=(v863.Position-v706).Magnitude;if (v982<12) then v552();end end end);end v506.ToggleWindow=v550;v506.MinimizeWindow=v551;v506.RestoreWindow=v552;for v707,v708 in next,v502.Top.Buttons:GetChildren() do if (v708:IsA("TextButton") or v708:IsA("ImageButton")) then local v939=v708.Name;v127:Component(v708,true);v108(v708.MouseButton1Click,function() if (v939=="Close") then v550();elseif (v939=="Maximize") then if v509 then v509=false;v121(v501,0.15,{Size=v112.Size});else v509=true;v121(v501,0.15,{Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0.5,0.5)});end elseif (v939=="Minimize") then v551();end end);end end v117.Input.InputBegan:Connect(function(v709,v710) if (((v709==v112.Keybind) or (v709.KeyCode==v112.Keybind)) and  not v710) then v550();end end);v506.SetTab=function(v711,v712) for v864,v865 in next,v505:GetChildren() do if v865:IsA("TextButton") then local v983,v984=v865.Value,v865.Name==v712 ;local v985=v865:FindFirstChildOfClass("UIPadding");if (v984 and  not v983.Value) then v121(v985,0.25,{PaddingLeft=UDim.new(0,25)});v121(v865,0.25,{BackgroundTransparency=0.9,Size=UDim2.new(1, -15,0,30)});v122(v983,{Value=true});elseif ( not v984 and v983.Value) then v121(v985,0.25,{PaddingLeft=UDim.new(0,20)});v121(v865,0.25,{BackgroundTransparency=1,Size=UDim2.new(1, -44,0,30)});v122(v983,{Value=false});end end end for v866,v867 in next,v503:GetChildren() do if v867:IsA("CanvasGroup") then local v986,v987=v867.Value,v867.Name==v712 ;local v988=v867:FindFirstChild("ScrollingFrame");if (v987 and  not v986.Value) then v986.Value=true;v867.Visible=true;v121(v867,0.3,{GroupTransparency=0});v121(v988['UIPadding'],0.3,{PaddingTop=UDim.new(0,5)});elseif ( not v987 and v986.Value) then v986.Value=false;v121(v867,0.15,{GroupTransparency=1});v121(v988['UIPadding'],0.15,{PaddingTop=UDim.new(0,15)});task.delay(0.2,function() v867.Visible=false;end);end end end end;v506.AddTabSection=function(v713,v714) local v715=v507['SectionExample'];local v716=v110(v715);v131['Sections'][v714.Name]=v714.Order;v122(v716,{Parent=v715.Parent,Text=v714.Name,Name=v714.Name,LayoutOrder=v714.Order,Visible=true});end;v506.AddTab=function(v719,v720) if v131['Tabs'][v720.Title] then error("[UI LIB]: A tab with the same name has already been created");end local v721,v722=v507['TabButtonExample'],v507['MainExample'];local v723=v131['Sections'][v720.Section];local v724=v110(v722);local v725=v110(v721);if  not v720.Icon then v111(v725['ICO']);else v122(v725['ICO'],{Image=v720.Icon});end v131['Tabs'][v720.Title]={v725};v122(v725['TextLabel'],{Text=v720.Title});v122(v724,{Parent=v722.Parent,Name=v720.Title});v122(v725,{Parent=v721.Parent,LayoutOrder=v723 or ( #v131['Sections'] + 1) ,Name=v720.Title,Visible=true});v725.MouseButton1Click:Connect(function() v506:SetTab(v725.Name);end);return v724.ScrollingFrame;end;v506.Notify=function(v727,v728) local v729=v110(v129['Notification']);local v730,v731=v506:GetLabels(v729);local v732=v729['Timer'];v122(v730,{Text=v728.Title});v122(v731,{Text=v728.Description});v122(v729,{Parent=Screen['Frame']});task.spawn(function() local v868=v728.Duration or 2 ;v127:Open(v729,v112.Transparency,true);v121(v732,v868,{Size=UDim2.new(0,0,0,4)});task.wait(v868);v127:Close(v729);task.wait(1);v729:Destroy();end);end;v506.GetLabels=function(v733,v734) local v735=v734:FindFirstChild("Labels");return v735.Title,v735.Description;end;v506.AddSection=function(v736,v737) local v738=v110(v129['Section']);v122(v738,{Text=v737.Name,Parent=v737.Tab,Visible=true});end;v506.AddButton=function(v739,v740) local v741=v110(v129['Button']);local v742,v743=v506:GetLabels(v741);v108(v741.MouseButton1Click,v740.Callback);v127:Component(v741);v122(v742,{Text=v740.Title});v122(v743,{Text=v740.Description or "" });v122(v741,{Name=v740.Title,Parent=v740.Tab,Visible=true});end;v506.AddToggle=function(v744,v745) local v746=v110(v129['Toggle']);local v747,v748=v506:GetLabels(v746);local v749=v746['Value'];local v750=v746['Main'];local v751=v750['Circle'];local v752=function(v869) if v869 then v121(v750,0.2,{BackgroundColor3=Color3.fromRGB(153,155,255)});v121(v751,0.2,{BackgroundColor3=Color3.fromRGB(255,255,255),Position=UDim2.new(1, -16,0.5,0)});else v121(v750,0.2,{BackgroundColor3=v113.Interactables});v121(v751,0.2,{BackgroundColor3=v113.Primary,Position=UDim2.new(0,3,0.5,0)});end v749.Value=v869;end;v108(v746.MouseButton1Click,function() local v871= not v749.Value;v752(v871);v745.Callback(v871);end);v127:Component(v746);v752(v745.Default);v122(v747,{Text=v745.Title});v122(v748,{Text=v745.Description or "" });v122(v746,{Name=v745.Title,Parent=v745.Tab,Visible=true});end;v506.AddSlider=function(v753,v754) local v755=v110(v129['Slider']);local v756,v757=v506:GetLabels(v755);local v758=v755['Slider'];local v759=v758['Main'].Input;local v760=v758['Slide'];local v761=v760['Fire'];local v762=v760['Highlight'];local v763=false;local v764=v754.Default or 0 ;local v765=v754.MinValue or 0 ;local v766=v754.MaxValue or 100 ;local v767=function(v872) if v754.AllowDecimals then local v989=10^(v754.DecimalAmount or 2) ;v872=math.floor((v872 * v989) + 0.5 )/v989 ;else v872=math.round(v872);end return v872;end;local v768=function(v873) local v874=(v118.Mouse.X-v760.AbsolutePosition.X)/v760.AbsoluteSize.X ;if (typeof(v873)=="number") then else local v990=v118.Mouse.X;v874=(v990-v760.AbsolutePosition.X)/math.max(v760.AbsoluteSize.X,1) ;end v874=math.clamp(v874,0,1);if v873 then v873=math.clamp(v873,v765,v766);end local v875=v766-v765 ;v764=v767(v873 or (v765 + (v874 * v875)) );v759.Text=tostring(v764);local v877=(v764-v765)/math.max(v875,0.000001) ;v762.Size=UDim2.fromScale(v877,1);v754.Callback(v764);end;local v769=function() v763=true;repeat task.wait();v768();until  not v763 end;v108(v759.FocusLost,function() v768(tonumber(v759.Text) or v765 );end);v108(v761.InputBegan,function(v879) if v119(v879) then v769();end end);v108(v761.MouseButton1Down,v769);v108(v117.Input.InputEnded,function(v880) if v119(v880) then v763=false;end end);local v770=(v764-v765)/math.max(v766-v765 ,0.000001) ;v762.Size=UDim2.fromScale(v770,1);v759.Text=tostring(v764);v127:Component(v755);v122(v756,{Text=v754.Title});v122(v757,{Text=v754.Description or "" });v122(v755,{Name=v754.Title,Parent=v754.Tab,Visible=true});end;v122(v501,{Size=v500.Size,Visible=true,Parent=Screen});v127:Open(v501,v500.Transparency or 0 );return v506;end;return v130;end)();local v1=game:GetService("Players");local v2=game:GetService("RunService");local v3=game:GetService("Workspace");local v4=game:GetService("Lighting");local v5=game:GetService("ReplicatedStorage");local v6=v1.LocalPlayer;local v7=v3.CurrentCamera;local v8={Loot_Enabled=true,Loot_MaxDist=500,Loot_TextSize=14,Loot_ShowDist=true,Loot_ShowRarity=true,Loot_ShowValue=true,Loot_ShowChance=true,Loot_ShowHold=true,Loot_HideTools=true,Loot_OnlySellable=false,Loot_Common=true,Loot_Uncommon=true,Loot_Rare=true,Loot_Mythic=true,Loot_Legendary=true,Loot_Secret=true,Loot_Boundless=true,PESP_Enabled=true,PESP_TeamCheck=true,PESP_Bots=true,PESP_MaxDist=2000,PESP_Box=true,PESP_Name=true,PESP_Distance=true,PESP_Highlight=true,PESP_HL_Speed=1.2,PESP_ShowRole=true,PESP_TextSize=13,Util_InfStamina=false,Util_Fullbright=false,Util_NoShadows=false,Util_NoFog=false,Util_NoBlur=false,Util_NoBloom=false,Util_Brightness=2,Util_ClockTime=14,Util_NoCameraShake=false,Util_ZoomUnlock=false,Util_CustomFOV=false,Util_FOV=70,Hold_Mult=1,Hold_Instant=false,PickupAura_Enabled=false,PickupAura_Range=50,PickupAura_Delay=0.12,PickupAura_RareOnly=false,Loot_ThroughWall=false,Loot_ThroughWallRange=30,Hook_LogAll=false,Hook_BlockPickupTime=false};local v9=false;pcall(function() v9=game:GetService("UserInputService").TouchEnabled and  not game:GetService("UserInputService").KeyboardEnabled ;end);local v10=(v9 and UDim2.fromOffset(560,420)) or UDim2.fromOffset(680,520) ;local v11=v0:CreateWindow({Title="fwter",Size=v10,Transparency=0.1,MinimizeKeybind=Enum.KeyCode.LeftControl,Blurring=false,Theme="Dark"});v11:AddTabSection({Name="Main",Order=1});local v12=v11:AddTab({Title="Visuals",Section="Main"});local v13=v11:AddTab({Title="Utilities",Section="Main"});local v14=v11:AddTab({Title="Settings",Section="Main"});v11:SetTab("Visuals");v11:AddSection({Name="Loot ESP",Tab=v12});v11:AddToggle({Title="Enable Loot ESP",Description="",Default=true,Tab=v12,Callback=function(v136) v8.Loot_Enabled=v136;end});v11:AddSlider({Title="Max Distance",Description="",MinValue=50,MaxValue=5000,Default=500,Tab=v12,Callback=function(v138) v8.Loot_MaxDist=v138;end});v11:AddSlider({Title="Text Size",Description="",MinValue=10,MaxValue=24,Default=14,Tab=v12,Callback=function(v140) v8.Loot_TextSize=v140;end});v11:AddToggle({Title="Show Distance",Description="",Default=true,Tab=v12,Callback=function(v142) v8.Loot_ShowDist=v142;end});v11:AddToggle({Title="Show Rarity",Description="",Default=true,Tab=v12,Callback=function(v144) v8.Loot_ShowRarity=v144;end});v11:AddToggle({Title="Show Value",Description="",Default=true,Tab=v12,Callback=function(v146) v8.Loot_ShowValue=v146;end});v11:AddToggle({Title="Show Drop Chance",Description="",Default=true,Tab=v12,Callback=function(v148) v8.Loot_ShowChance=v148;end});v11:AddToggle({Title="Show Pickup Hold",Description="",Default=true,Tab=v12,Callback=function(v150) v8.Loot_ShowHold=v150;end});v11:AddToggle({Title="Hide Tools",Description="",Default=true,Tab=v12,Callback=function(v152) v8.Loot_HideTools=v152;end});v11:AddToggle({Title="Only Sellable",Description="",Default=false,Tab=v12,Callback=function(v154) v8.Loot_OnlySellable=v154;end});v11:AddSection({Name="Rarity Filter",Tab=v12});v11:AddToggle({Title="Common",Description="",Default=true,Tab=v12,Callback=function(v156) v8.Loot_Common=v156;end});v11:AddToggle({Title="Uncommon",Description="",Default=true,Tab=v12,Callback=function(v158) v8.Loot_Uncommon=v158;end});v11:AddToggle({Title="Rare",Description="",Default=true,Tab=v12,Callback=function(v160) v8.Loot_Rare=v160;end});v11:AddToggle({Title="Mythic",Description="",Default=true,Tab=v12,Callback=function(v162) v8.Loot_Mythic=v162;end});v11:AddToggle({Title="Legendary",Description="",Default=true,Tab=v12,Callback=function(v164) v8.Loot_Legendary=v164;end});v11:AddToggle({Title="Secret",Description="",Default=true,Tab=v12,Callback=function(v166) v8.Loot_Secret=v166;end});v11:AddToggle({Title="Boundless",Description="",Default=true,Tab=v12,Callback=function(v168) v8.Loot_Boundless=v168;end});v11:AddSection({Name="Player / Entity ESP",Tab=v12});v11:AddToggle({Title="Enable Player ESP",Description="",Default=true,Tab=v12,Callback=function(v170) v8.PESP_Enabled=v170;end});v11:AddToggle({Title="Team Check",Description="",Default=true,Tab=v12,Callback=function(v172) v8.PESP_TeamCheck=v172;end});v11:AddToggle({Title="Entity ESP",Description="Wendell, Krampus, etc",Default=true,Tab=v12,Callback=function(v174) v8.PESP_Bots=v174;end});v11:AddSlider({Title="ESP Max Distance",Description="",MinValue=50,MaxValue=10000,Default=2000,Tab=v12,Callback=function(v176) v8.PESP_MaxDist=v176;end});v11:AddToggle({Title="Box",Description="",Default=true,Tab=v12,Callback=function(v178) v8.PESP_Box=v178;end});v11:AddToggle({Title="Name",Description="",Default=true,Tab=v12,Callback=function(v180) v8.PESP_Name=v180;end});v11:AddToggle({Title="Distance",Description="",Default=true,Tab=v12,Callback=function(v182) v8.PESP_Distance=v182;end});v11:AddToggle({Title="Highlight / Chams",Description="",Default=true,Tab=v12,Callback=function(v184) v8.PESP_Highlight=v184;end});v11:AddSlider({Title="Gradient Speed",Description="",MinValue=0.1,MaxValue=5,Default=1.2,DecimalAmount=1,Tab=v12,Callback=function(v186) v8.PESP_HL_Speed=v186;end});v11:AddToggle({Title="Show Role",Description="Killer / Survivor",Default=true,Tab=v12,Callback=function(v188) v8.PESP_ShowRole=v188;end});v11:AddSlider({Title="Text Size",Description="",MinValue=10,MaxValue=22,Default=13,Tab=v12,Callback=function(v190) v8.PESP_TextSize=v190;end});v11:AddSection({Name="World",Tab=v13});v11:AddToggle({Title="Infinite Stamina",Description="",Default=false,Tab=v13,Callback=function(v192) v8.Util_InfStamina=v192;end});v11:AddToggle({Title="Fullbright",Description="",Default=false,Tab=v13,Callback=function(v194) v8.Util_Fullbright=v194;end});v11:AddToggle({Title="No Shadows",Description="",Default=false,Tab=v13,Callback=function(v196) v8.Util_NoShadows=v196;end});v11:AddToggle({Title="No Fog",Description="",Default=false,Tab=v13,Callback=function(v198) v8.Util_NoFog=v198;end});v11:AddToggle({Title="No Blur",Description="",Default=false,Tab=v13,Callback=function(v200) v8.Util_NoBlur=v200;end});v11:AddToggle({Title="No Bloom / Effects",Description="",Default=false,Tab=v13,Callback=function(v202) v8.Util_NoBloom=v202;end});v11:AddSlider({Title="Brightness",Description="",MinValue=0,MaxValue=10,Default=2,DecimalAmount=1,Tab=v13,Callback=function(v204) v8.Util_Brightness=v204;end});v11:AddSlider({Title="Clock Time",Description="",MinValue=0,MaxValue=24,Default=14,DecimalAmount=1,Tab=v13,Callback=function(v206) v8.Util_ClockTime=v206;end});v11:AddSection({Name="Camera",Tab=v13});v11:AddToggle({Title="Unlock Zoom",Description="",Default=false,Tab=v13,Callback=function(v208) v8.Util_ZoomUnlock=v208;end});v11:AddToggle({Title="Custom FOV",Description="",Default=false,Tab=v13,Callback=function(v210) v8.Util_CustomFOV=v210;end});v11:AddSlider({Title="FOV",Description="",MinValue=30,MaxValue=120,Default=70,Tab=v13,Callback=function(v212) v8.Util_FOV=v212;end});v11:AddSection({Name="Loot Tools",Tab=v13});v11:AddSlider({Title="Pickup Hold Multiplier",Description="",MinValue=0.1,MaxValue=3,Default=1,DecimalAmount=2,Tab=v13,Callback=function(v214) v8.Hold_Mult=v214;end});v11:AddToggle({Title="Instant Pickup Hold",Description="",Default=false,Tab=v13,Callback=function(v216) v8.Hold_Instant=v216;end});v11:AddButton({Title="Apply Pickup Hold",Description="",Tab=v13,Callback=function() if Features.ApplyPickupHold then Features.ApplyPickupHold();end end});v11:AddToggle({Title="Pickup Aura",Description="",Default=false,Tab=v13,Callback=function(v218) v8.PickupAura_Enabled=v218;end});v11:AddSlider({Title="Aura Range",Description="",MinValue=10,MaxValue=500,Default=50,Tab=v13,Callback=function(v220) v8.PickupAura_Range=v220;end});v11:AddSlider({Title="Aura Delay",Description="seconds",MinValue=0.05,MaxValue=1,Default=0.12,DecimalAmount=2,Tab=v13,Callback=function(v222) v8.PickupAura_Delay=v222;end});v11:AddToggle({Title="Aura Rare Only",Description="",Default=false,Tab=v13,Callback=function(v224) v8.PickupAura_RareOnly=v224;end});v11:AddToggle({Title="Loot Through Walls",Description="",Default=false,Tab=v13,Callback=function(v226) v8.Loot_ThroughWall=v226;end});v11:AddSlider({Title="Manual Pickup Range",Description="",MinValue=8,MaxValue=200,Default=30,Tab=v13,Callback=function(v228) v8.Loot_ThroughWallRange=v228;end});v11:AddSection({Name="Server Hooks",Tab=v13});v11:AddButton({Title="Scan Remotes",Description="",Tab=v13,Callback=function() if Features.ScanRemotes then Features.ScanRemotes();end end});v11:AddButton({Title="Hook Loot Remotes",Description="",Tab=v13,Callback=function() if Features.HookLootRemotes then Features.HookLootRemotes();end end});v11:AddButton({Title="Dump Last Remote",Description="",Tab=v13,Callback=function() if Features.DumpLastRemote then Features.DumpLastRemote();end end});v11:AddToggle({Title="Log All Remote Calls",Description="",Default=false,Tab=v13,Callback=function(v230) v8.Hook_LogAll=v230;end});v11:AddToggle({Title="Force Fast Pickup Args",Description="",Default=false,Tab=v13,Callback=function(v232) v8.Hook_BlockPickupTime=v232;end});v11:AddSection({Name="Menu",Tab=v14});v11:AddButton({Title="Unload",Description="Disconnect ESP and hooks",Tab=v14,Callback=function() if onUnload then pcall(onUnload);end end});local v15={};local function v16(v234,v235) if (v8[v234]==nil) then return v235;end return (v8[v234] and true) or false ;end local function v17(v236,v237) local v238=v8[v236];if (type(v238)=="number") then return v238;end return v237;end local v18={Loot_CommonColor=Color3.fromRGB(156,162,170),Loot_UncommonColor=Color3.fromRGB(84,184,104),Loot_RareColor=Color3.fromRGB(152,98,216),Loot_MythicColor=Color3.fromRGB(208,62,58),Loot_LegendaryColor=Color3.fromRGB(228,184,62),Loot_SecretColor=Color3.fromRGB(14,14,16),Loot_BoundlessColor=Color3.fromRGB(88,255,160),PESP_BotColor=Color3.fromRGB(255,60,60),PESP_BoxColor=Color3.fromRGB(255,255,255),PESP_NameColor=Color3.fromRGB(255,255,255),PESP_DistColor=Color3.fromRGB(200,200,200),PESP_HL_C1=Color3.fromRGB(0,255,140),PESP_HL_C2=Color3.fromRGB(0,180,255),PESP_HL_C3=Color3.fromRGB(255,60,180)};local function v19(v239,v240) local v241=v8[v239];if (typeof(v241)=="Color3") then return v241;end if (v240~=nil) then return v240;end return v18[v239] or Color3.new(1,1,1) ;end local v20={Rarities={{name="Common",chance=65,colour=Color3.fromRGB(156,162,170)},{name="Uncommon",chance=20,colour=Color3.fromRGB(84,184,104)},{name="Rare",chance=9,colour=Color3.fromRGB(152,98,216)},{name="Mythic",chance=5,colour=Color3.fromRGB(208,62,58)},{name="Legendary",chance=1,colour=Color3.fromRGB(228,184,62)},{name="Secret",chance=0,colour=Color3.fromRGB(14,14,16)},{name="Boundless",chance=0,colour=Color3.fromRGB(88,255,160)}},SecretChance=0.0002,BoundlessChance=0.000001,PickupHoldMin=2,PickupHoldMax=7,CarryCapacity=15};v20.RarityColour={};v20.RarityChance={};for v242,v243 in ipairs(v20.Rarities) do v20.RarityColour[v243.name]=v243.colour;v20.RarityChance[v243.name]=v243.chance;end v20.RarityChance.Secret=v20.SecretChance * 100 ;v20.RarityChance.Boundless=v20.BoundlessChance * 100 ;local v25={Phone={displayName="Phone",weight=0.5,prices={Common={90,110},Uncommon={140,150},Rare={170,190},Mythic={250,280},Legendary={900,1100}}},Monitor={displayName="All-in-One PC",weight=8,prices={Common={100,110},Uncommon={120,130},Rare={180,250},Mythic={300,320},Legendary={1000,1150}}},Bag={displayName="Leather Bag",weight=1.2,prices={Common={45,60},Uncommon={70,85},Rare={100,125},Mythic={180,210},Legendary={900,1050}}},Laptop={displayName="Laptop",weight=2,prices={Common={130,160},Uncommon={170,200},Rare={220,260},Mythic={300,340},Legendary={1000,1150}}},Camera={displayName="Camera",weight=0.9,prices={Common={110,140},Uncommon={150,175},Rare={195,230},Mythic={280,320},Legendary={1000,1150}}},Watch={displayName="Wristwatch",weight=0.1,prices={Common={40,60},Uncommon={80,100},Rare={130,160},Mythic={220,260},Legendary={1000,1200}}},Console={displayName="Game Console",weight=3.5,prices={Common={100,130},Uncommon={140,165},Rare={180,215},Mythic={260,300},Legendary={950,1100}}},HardDrive={displayName="Encrypted Hard Drive",weight=0.2,prices={Common={130,160},Uncommon={170,200},Rare={220,260},Mythic={300,340},Legendary={1000,1150}}},GraphicsCard={displayName="Graphics Card",weight=1,spawnWeight=0.12,prices={Common={190,240},Uncommon={250,290},Rare={300,350},Mythic={380,430},Legendary={1000,1150}}},Dossier={displayName="Sealed Dossier",weight=0.5,fixedRarity="Legendary",spawnWeight=0.03,prices={Legendary={800,900}}},CryptoWallet={displayName="Crypto Hardware Wallet",weight=0.1,fixedRarity="Legendary",spawnWeight=0.03,prices={Legendary={950,1050}}},GoldBar={displayName="Gold Bar",weight=8,fixedRarity="Secret",spawnWeight=0,prices={Secret={10000,10000}}},PlutoniumCore={displayName="Plutonium Core",weight=6.2,fixedRarity="Boundless",spawnWeight=0,prices={Boundless={150000,150000}}},Screwdriver={displayName="Screwdriver",weight=0.3,tool=true},BarricadeKit={displayName="Barricade Kit",weight=1.2,tool=true,shopOnly=true}};local v26={Common="Loot_Common",Uncommon="Loot_Uncommon",Rare="Loot_Rare",Mythic="Loot_Mythic",Legendary="Loot_Legendary",Secret="Loot_Secret",Boundless="Loot_Boundless"};local v27={Common="Loot_CommonColor",Uncommon="Loot_UncommonColor",Rare="Loot_RareColor",Mythic="Loot_MythicColor",Legendary="Loot_LegendaryColor",Secret="Loot_SecretColor",Boundless="Loot_BoundlessColor"};local function v28(v248) if (v248==nil) then return nil;end local v249=string.lower(tostring(v248)):gsub("%s+","");if (v249=="") then return nil;end if (v249:find("boundless",1,true) or (v249=="7")) then return "Boundless";end if (v249:find("secret",1,true) or (v249=="sec") or (v249=="6")) then return "Secret";end if (v249:find("legend",1,true) or (v249=="leg") or (v249=="5")) then return "Legendary";end if (v249:find("myth",1,true) or (v249=="4")) then return "Mythic";end if (v249:find("rare",1,true) or (v249=="3")) then return "Rare";end if (v249:find("uncommon",1,true) or v249:find("incomum",1,true) or (v249=="2")) then return "Uncommon";end if (v249:find("common",1,true) or v249:find("comum",1,true) or (v249=="1") or (v249=="0")) then return "Common";end if v249:find("epic",1,true) then return "Rare";end return nil;end local function v29(v250) if  not v250 then return nil;end local v251={"ItemKey","ItemId","Item","Key","Id","LootKey","itemKey"};for v565,v566 in ipairs(v251) do local v567,v568=pcall(function() return v250:GetAttribute(v566);end);if (v567 and (type(v568)=="string") and v25[v568]) then return v568;end end if v25[v250.Name] then return v250.Name;end local v252=string.lower(v250.Name);for v569,v570 in pairs(v25) do if (string.lower(v569)==v252) then return v569;end if (v570.displayName and (string.lower(v570.displayName)==v252)) then return v569;end end return nil;end local function v30(v253) local v254=v29(v253);if v254 then return v254,v25[v254];end return nil,nil;end local function v31(v255) local v256,v257=v30(v255);if (v257 and v257.fixedRarity) then return v257.fixedRarity;end local v258={"Rarity","rarity","Tier","tier","Quality","quality"};for v571,v572 in ipairs(v258) do local v573,v574=pcall(function() return v255:GetAttribute(v572);end);if (v573 and (v574~=nil)) then local v881=v28(v574);if v881 then return v881;end end end for v575,v576 in ipairs(v255:GetChildren()) do local v577=string.lower(v576.Name);if ((v577=="rarity") or (v577=="tier")) then if (v576:IsA("StringValue") or v576:IsA("NumberValue") or v576:IsA("IntValue")) then local v991=v28(v576.Value);if v991 then return v991;end end end end local v259=v28(v255.Name);if v259 then return v259;end return "Common";end local function v32(v260) if  not v260 then return nil;end local v261={"Value","value","Price","price","Cash","cash","Worth","worth","SellPrice","sellprice"};for v578,v579 in ipairs(v261) do local v580,v581=pcall(function() return v260:GetAttribute(v579);end);if (v580 and (v581~=nil)) then local v882=tonumber(v581);if v882 then return v882;end if (type(v581)=="string") then local v992=tonumber((v581:gsub("[^%d%.%-]","")));if v992 then return v992;end end end end for v582,v583 in ipairs(v260:GetDescendants()) do local v584=string.lower(v583.Name);if ((v584=="value") or (v584=="price") or (v584=="cash") or (v584=="worth") or (v584=="sellprice")) then if (v583:IsA("NumberValue") or v583:IsA("IntValue")) then return v583.Value;end if v583:IsA("StringValue") then local v993=tonumber((tostring(v583.Value):gsub("[^%d%.%-]","")));if v993 then return v993;end end end end local v262,v263=v30(v260);if (v263 and v263.prices) then local v773=v31(v260);local v774=v263.prices[v773];if v774 then return math.floor(((v774[1] + v774[2]) * 0.5) + 0.5 );end end return nil;end local function v33(v264) if (v264==nil) then return nil;end local v265=tonumber(v264) or 0 ;if (v265>=1000000) then return string.format("$%.2fM",v265/1000000 );end if (v265>=1000) then return string.format("$%.1fK",v265/1000 );end return string.format("$%d",math.floor(v265));end local function v34(v266) if (v266=="Secret") then return string.format("drop ~%.4f%%",(v20.SecretChance or 0.0002) * 100 );end if (v266=="Boundless") then return string.format("drop ~%.6f%%",(v20.BoundlessChance or 0.000001) * 100 );end local v267=v20.RarityChance[v266];if v267 then return string.format("roll %g%%",v267);end return nil;end local function v35(v268) v268=tonumber(v268) or 1 ;local v269,v270=0.1,14;local v271=(v268-v269)/math.max(v270-v269 ,0.001) ;v271=math.clamp(math.sqrt(math.clamp(v271,0,1)),0,1);local v272=v20.PickupHoldMin + ((v20.PickupHoldMax-v20.PickupHoldMin) * v271) ;local v273=v17("Hold_Mult",1);if v16("Hold_Instant",false) then return 0.05;end return v272 * v273 ;end local function v36(v274) local v275,v276=v30(v274);if (v276 and v276.displayName) then return v276.displayName;end local v277,v278=pcall(function() return v274:GetAttribute("Name") or v274:GetAttribute("ItemName") or v274:GetAttribute("DisplayName") ;end);if (v277 and (type(v278)=="string") and (v278~="")) then return v278;end return v274.Name;end local function v37(v279) if v279:IsA("BasePart") then return v279.Position;end if v279:IsA("Model") then if v279.PrimaryPart then return v279.PrimaryPart.Position;end local v775=v279:FindFirstChildWhichIsA("BasePart",true);if v775 then return v775.Position;end end local v280=v279:FindFirstChildWhichIsA("BasePart",true);if v280 then return v280.Position;end return nil;end local function v38(v281) local v282,v283=v30(v281);if (v283 and v283.tool) then return true;end local v284,v285=pcall(function() return v281:GetAttribute("tool") or v281:GetAttribute("Tool") ;end);return v284 and (v285==true) ;end local v39={};local function v40(v286) local v287=v39[v286];if v287 then pcall(function() if v287.text then v287.text:Remove();end end);v39[v286]=nil;end end local function v41(v288) local v289=v39[v288];if (v289 and v289.text) then return v289;end local v290=Drawing.new("Text");v290.Center=true;v290.Outline=true;v290.OutlineColor=Color3.new(0,0,0);v290.Font=2;v290.Size=14;v290.Visible=false;v39[v288]={text=v290};return v39[v288];end local function v42() return v3:FindFirstChild("MyLoot");end local v43={};local function v44() table.clear(v43);local v298=v42();if  not v298 then return;end for v585,v586 in ipairs(v298:GetChildren()) do v43[ #v43 + 1 ]=v586;end end local v45,v46;local function v47() if v45 then pcall(function() v45:Disconnect();end);v45=nil;end if v46 then pcall(function() v46:Disconnect();end);v46=nil;end local v299=v42();if  not v299 then return;end v45=v299.ChildAdded:Connect(function(v588) v44();if v16("Hold_Instant",false) then task.defer(function() pcall(v15.ApplyPickupHold);end);end end);v46=v299.ChildRemoved:Connect(function(v589) v40(v589);v44();end);v44();end v47();task.spawn(function() while true do if  not v42() then task.wait(1);v47();else task.wait(2);if  not v45 then v47();end end end end);local v48=0;local v49=v2.RenderStepped:Connect(function(v300) v7=v3.CurrentCamera;if  not v7 then return;end(v48+=v300) or 0 if (v48>=1) then v48=0;v44();end if  not v16("Loot_Enabled",true) then for v883,v884 in pairs(v39) do if v884.text then v884.text.Visible=false;end end return;end local v302=v17("Loot_MaxDist",500);local v303=v17("Loot_TextSize",14);local v304=v16("Loot_ShowDist",true);local v305=v16("Loot_ShowRarity",true);local v306=v16("Loot_ShowValue",true);local v307=v16("Loot_ShowChance",true);local v308=v16("Loot_ShowHold",true);local v309=v16("Loot_HideTools",true);local v310=v16("Loot_OnlySellable",false);local v311=v7.CFrame.Position;local v312={};for v590,v591 in ipairs(v43) do if (v591 and v591.Parent) then if (v309 and v38(v591)) then else local v995=v31(v591);local v996=v26[v995];if (v996 and v16(v996,true)) then if (v310 and v38(v591)) then else local v1055=v37(v591);if v1055 then local v1070=(v311-v1055).Magnitude;if (v1070<=v302) then local v1083,v1084=v7:WorldToViewportPoint(v1055);if (v1084 and (v1083.Z>0)) then v312[v591]=true;local v1086=v41(v591);local v1087=v36(v591);local v1088={v1087};if v305 then v1088[ #v1088 + 1 ]=v995;end if v306 then local v1096=v33(v32(v591));if v1096 then v1088[ #v1088 + 1 ]=v1096;end end if v307 then local v1097=v34(v995);if v1097 then v1088[ #v1088 + 1 ]=v1097;end end if v308 then local v1098,v1099=v30(v591);local v1100=(v1099 and v1099.weight) or 1 ;v1088[ #v1088 + 1 ]=string.format("hold %.1fs",v35(v1100));end if v304 then v1088[ #v1088 + 1 ]=string.format("[%dm]",math.floor(v1070));end v1086.text.Text=table.concat(v1088,"\n");v1086.text.Size=v303;local v1091=v27[v995];v1086.text.Color=v19(v1091,v20.RarityColour[v995] or Color3.new(1,1,1) );if (v995=="Secret") then v1086.text.OutlineColor=Color3.fromRGB(228,228,236);else v1086.text.OutlineColor=Color3.new(0,0,0);end v1086.text.Position=Vector2.new(v1083.X,v1083.Y);v1086.text.Visible=true;end end end end end end end end for v592,v593 in pairs(v39) do if ( not v312[v592] and v593.text) then v593.text.Visible=false;end if (v592 and  not v592.Parent) then v40(v592);end end end);local v50={{"Head","UpperTorso"},{"UpperTorso","LowerTorso"},{"UpperTorso","LeftUpperArm"},{"LeftUpperArm","LeftLowerArm"},{"LeftLowerArm","LeftHand"},{"UpperTorso","RightUpperArm"},{"RightUpperArm","RightLowerArm"},{"RightLowerArm","RightHand"},{"LowerTorso","LeftUpperLeg"},{"LeftUpperLeg","LeftLowerLeg"},{"LeftLowerLeg","LeftFoot"},{"LowerTorso","RightUpperLeg"},{"RightUpperLeg","RightLowerLeg"},{"RightLowerLeg","RightFoot"}};local v51={{"Head","Torso"},{"Torso","Left Arm"},{"Torso","Right Arm"},{"Torso","Left Leg"},{"Torso","Right Leg"}};local v52={};for v313=1,300 do local v314,v315=pcall(function() return Drawing.new("Line");end);if (v314 and v315) then v315.Visible=false;v315.Thickness=1.5;v315.Transparency=1;v52[ #v52 + 1 ]=v315;end end local v53=1;local function v54() for v594=1, #v52 do v52[v594].Visible=false;end v53=1;end local function v55(v316,v317,v318,v319) local v320=v52[v53];v53+=1 if  not v320 then return;end v320.From=v316;v320.To=v317;v320.Color=v318;v320.Thickness=v319;v320.Visible=true;end local function v56(v326) local v327,v328=v7:WorldToViewportPoint(v326);return Vector2.new(v327.X,v327.Y),v328 and (v327.Z>0) ;end local function v57(v329,v330,v331) local v332=(v329:FindFirstChild("UpperTorso") and v50) or v51 ;for v596,v597 in ipairs(v332) do local v598=v329:FindFirstChild(v597[1]);local v599=v329:FindFirstChild(v597[2]);if (v598 and v599) then local v886,v887=v56(v598.Position);local v888,v889=v56(v599.Position);if (v887 and v889) then v55(v886,v888,v330,v331);end end end end local function v58(v333) local v334,v335,v336,v337=math.huge,math.huge, -math.huge, -math.huge;local v338=false;for v600,v601 in ipairs(v333:GetChildren()) do if (v601:IsA("BasePart") and (v601.Name~="HumanoidRootPart") and (v601.Transparency<0.95)) then local v890,v891=v601.CFrame,v601.Size;local v892={v890 * Vector3.new( -v891.X/2 , -v891.Y/2 , -v891.Z/2 ) ,v890 * Vector3.new(v891.X/2 , -v891.Y/2 , -v891.Z/2 ) ,v890 * Vector3.new( -v891.X/2 ,v891.Y/2 , -v891.Z/2 ) ,v890 * Vector3.new(v891.X/2 ,v891.Y/2 , -v891.Z/2 ) ,v890 * Vector3.new( -v891.X/2 , -v891.Y/2 ,v891.Z/2 ) ,v890 * Vector3.new(v891.X/2 , -v891.Y/2 ,v891.Z/2 ) ,v890 * Vector3.new( -v891.X/2 ,v891.Y/2 ,v891.Z/2 ) ,v890 * Vector3.new(v891.X/2 ,v891.Y/2 ,v891.Z/2 ) };for v940,v941 in ipairs(v892) do local v942,v943=v56(v941);if v943 then v338=true;if (v942.X<v334) then v334=v942.X;end if (v942.Y<v335) then v335=v942.Y;end if (v942.X>v336) then v336=v942.X;end if (v942.Y>v337) then v337=v942.Y;end end end end end if  not v338 then return nil;end return v334,v335,v336,v337;end local v59={["The Wendell"]=true,["The Maternal Wraith"]=true,["The Hollow"]=true,["The Locust"]=true,["The Rictus"]=true,["The Tenant"]=true,["The Lanky"]=true,KRAMPUS=true,Krampus=true,["The Krampus"]=true};local function v60(v339) if  not v339 then return false;end if v59[v339.Name] then return true;end local v340=string.lower(v339.Name);for v602 in pairs(v59) do if (v340==string.lower(v602)) then return true;end end local v341,v342=pcall(function() return v339:GetAttribute("IsEntity") or v339:GetAttribute("Entity") ;end);return v341 and (v342==true) ;end local function v61(v343) if  not v343 then return false;end local v344,v345=pcall(function() return v343:GetAttribute("IsEntity");end);if (v344 and (v345==true)) then return true;end local v346=v343.Character;if v346 then if v60(v346) then return true;end v344,v345=pcall(function() return v346:GetAttribute("IsEntity");end);if (v344 and (v345==true)) then return true;end if v59[v346.Name] then return true;end end return false;end local function v62(v347,v348,v349) return Color3.new(v347.R + ((v348.R-v347.R) * v349) ,v347.G + ((v348.G-v347.G) * v349) ,v347.B + ((v348.B-v347.B) * v349) );end local function v63(v350) local v351=v19("PESP_HL_C1",Color3.fromRGB(0,255,140));local v352=v19("PESP_HL_C2",Color3.fromRGB(0,180,255));local v353=v19("PESP_HL_C3",Color3.fromRGB(255,60,180));if v350 then v351=v350;end local v354=v17("PESP_HL_Speed",1.2);local v355=(os.clock() * v354)%1 ;if (v355<(1/3)) then return v62(v351,v352,v355 * 3 );elseif (v355<(2/3)) then return v62(v352,v353,(v355-(1/3)) * 3 );end return v62(v353,v351,(v355-(2/3)) * 3 );end local function v64(v356,v357) if  not v356 then return nil;end local v358=v356:FindFirstChild("FH_ESP_Highlight");if  not v358 then v358=Instance.new("Highlight");v358.Name="FH_ESP_Highlight";v358.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;v358.FillTransparency=0.5;v358.OutlineTransparency=0;v358.Parent=v356;end local v359=v63(v357);v358.FillColor=v359;v358.OutlineColor=v359;v358.Enabled=true;return v358;end local function v65(v363) if  not v363 then return;end local v364=v363:FindFirstChild("FH_ESP_Highlight");if v364 then v364.Enabled=false;end end local v66={};local function v67() local function v365() local v603=Drawing.new("Line");v603.Visible=false;v603.Thickness=1;v603.Transparency=1;return v603;end local v366={};for v607=1,8 do v366[v607]=v365();end local v367=Drawing.new("Text");v367.Center=true;v367.Outline=true;v367.OutlineColor=Color3.new(0,0,0);v367.Size=13;v367.Visible=false;local v373=Drawing.new("Text");v373.Center=true;v373.Outline=true;v373.OutlineColor=Color3.new(0,0,0);v373.Size=12;v373.Visible=false;return {box=v366,name=v367,dist=v373};end local function v68(v379) if  not v379 then return;end for v609=1,8 do if v379.box[v609] then v379.box[v609].Visible=false;end end if v379.name then v379.name.Visible=false;end if v379.dist then v379.dist.Visible=false;end end local function v69(v380) if  not v380 then return;end for v610=1,8 do pcall(function() v380.box[v610]:Remove();end);end pcall(function() v380.name:Remove();end);pcall(function() v380.dist:Remove();end);end local function v70(v381,v382,v383,v384,v385,v386) local v387={Vector2.new(v382,v383),Vector2.new(v384,v383),Vector2.new(v384,v383),Vector2.new(v384,v385),Vector2.new(v384,v385),Vector2.new(v382,v385),Vector2.new(v382,v385),Vector2.new(v382,v383)};for v611=1,4 do local v612=v381.box[v611];v612.From=v387[(v611 * 2) -1 ];v612.To=v387[v611 * 2 ];v612.Color=v386;v612.Thickness=1.5;v612.Visible=true;end for v620=5,8 do v381.box[v620].Visible=false;end end local function v71(v388) if  not v16("PESP_TeamCheck",true) then return false;end if ( not v6.Team or  not v388.Team) then return false;end return v6.Team==v388.Team ;end local function v72(v389,v390,v391,v392,v393,v394,v395,v396,v397,v398,v399) local v400=v390:FindFirstChildOfClass("Humanoid");local v401=v390:FindFirstChild("HumanoidRootPart") or v390.PrimaryPart ;if ( not v400 or (v400.Health<=0) or  not v401) then v68(v389);return;end local v402=(v7.CFrame.Position-v401.Position).Magnitude;if (v402>v397) then v68(v389);return;end local v403,v404,v405,v406=v58(v390);if  not v403 then v68(v389);return;end if v393 then v70(v389,v403,v404,v405,v406,v392);else for v894=1,8 do v389.box[v894].Visible=false;end end local v407=(v403 + v405)/2 ;if v394 then v389.name.Visible=true;v389.name.Text=v391;v389.name.Color=v392;v389.name.Size=v398;v389.name.Position=Vector2.new(v407,(v404-v398) -2 );else v389.name.Visible=false;end if v395 then v389.dist.Visible=true;v389.dist.Text=string.format("[%dm]",math.floor(v402));v389.dist.Color=v392;v389.dist.Size=v398-1 ;v389.dist.Position=Vector2.new(v407,v406 + 2 );else v389.dist.Visible=false;end if v396 then v57(v390,v392,v399);end end local v73=v2.RenderStepped:Connect(function() v7=v3.CurrentCamera;if  not v7 then return;end v54();local v409=v16("PESP_Enabled",true);local v410={};if v409 then local v802=v17("PESP_MaxDist",2000);local v803=v17("PESP_TextSize",13);local v804=v16("PESP_Box",true);local v805=v16("PESP_Name",true);local v806=v16("PESP_Distance",true);local v807=v16("PESP_Highlight",true);local v808=v16("PESP_ShowRole",true);local v809=v19("PESP_BoxColor",Color3.fromRGB(255,255,255));local v810=v19("PESP_NameColor",Color3.fromRGB(255,255,255));local v811=v19("PESP_DistColor",Color3.fromRGB(200,200,200));local v812=Color3.fromRGB(255,70,70);local v813=Color3.fromRGB(80,220,120);for v896,v897 in ipairs(v1:GetPlayers()) do if ((v897~=v6) and  not v71(v897)) then v410[v897]=true;local v998=v66[v897];if  not v998 then v998=v67();v66[v897]=v998;end local v999=v897.Character;if v999 then local v1029=v61(v897);local v1030=(v1029 and "Killer") or "Survivor" ;local v1031=(v1029 and v812) or v813 ;local v1032=((v897.DisplayName~=v897.Name) and (v897.DisplayName   .. " [@"   .. v897.Name   .. "]")) or v897.Name ;local v1033=(v808 and (string.format("[%s] %s",v1030,v1032))) or v1032 ;v72(v998,v999,v1033,v1031,v804,v805,v806,false,v802,v803,1);if v805 then v998.name.Color=v810;end if v806 then v998.dist.Color=v811;end if v807 then v64(v999,(v1029 and v812) or nil );else v65(v999);end else v68(v998);end end end end for v622,v623 in pairs(v66) do if  not v410[v622] then v68(v623);if v622.Character then v65(v622.Character);end if  not v622.Parent then v69(v623);v66[v622]=nil;end end end v15._botDraw=v15._botDraw or {} ;local v412=v15._botDraw;local v413={};if (v409 and v16("PESP_Bots",true)) then local v814=v17("PESP_MaxDist",2000);local v815=v17("PESP_TextSize",13);local v816=v16("PESP_Box",true);local v817=v16("PESP_Name",true);local v818=v16("PESP_Distance",true);local v819=v16("PESP_Highlight",true);local v820=v19("PESP_BotColor",Color3.fromRGB(255,60,60));local function v821(v898) if ( not v898 or  not v898:IsA("Model")) then return;end if v413[v898] then return;end if  not v59[v898.Name] then return;end if (v898==v6.Character) then return;end local v899=v898:FindFirstChildOfClass("Humanoid");local v900=v898:FindFirstChild("HumanoidRootPart") or v898.PrimaryPart or v898:FindFirstChildWhichIsA("BasePart") ;if  not v900 then return;end if (v899 and (v899.Health<=0)) then return;end v413[v898]=true;local v902=v412[v898];if  not v902 then v902=v67();v412[v898]=v902;end local v903="[KILLER] "   .. v898.Name ;if v899 then v72(v902,v898,v903,v820,v816,v817,v818,false,v814,v815,1);else local v1002=(v7.CFrame.Position-v900.Position).Magnitude;if (v1002>v814) then v68(v902);else local v1034,v1035=v7:WorldToViewportPoint(v900.Position);if (v1035 and (v1034.Z>0)) then for v1065=1,8 do v902.box[v1065].Visible=false;end if v817 then v902.name.Visible=true;v902.name.Text=v903;v902.name.Color=v820;v902.name.Size=v815;v902.name.Position=Vector2.new(v1034.X,v1034.Y-v815 );else v902.name.Visible=false;end if v818 then v902.dist.Visible=true;v902.dist.Text=string.format("[%dm]",math.floor(v1002));v902.dist.Color=v820;v902.dist.Size=v815-1 ;v902.dist.Position=Vector2.new(v1034.X,v1034.Y + 2 );else v902.dist.Visible=false;end else v68(v902);end end end if v819 then v64(v898,v820);else v65(v898);end end for v904 in pairs(v59) do local v905=v3:FindFirstChild(v904);if v905 then v821(v905);end end end for v624,v625 in pairs(v412) do if  not v413[v624] then v68(v625);v65(v624);if  not v624.Parent then v69(v625);v412[v624]=nil;end end end end);v1.PlayerRemoving:Connect(function(v414) local v415=v66[v414];if v415 then v69(v415);v66[v414]=nil;end end);local v74=nil;local v75=false;local v76=nil;local v77=nil;local function v78(v416) if (type(v416)~="table") then return false;end local v417=rawget(v416,"Items");if (type(v417)~="table") then return false;end if  not (rawget(v417,"GoldBar") or rawget(v417,"Phone") or rawget(v417,"PlutoniumCore")) then return false;end return (rawget(v416,"SecretChance")~=nil) or (rawget(v416,"pickupHold")~=nil) or (rawget(v416,"Rarities")~=nil) or (rawget(v416,"UpgradeByKey")~=nil) ;end v15.FindLootModule=function(v418) if v74 then return v74;end if (v75 and  not v418) then return nil;end v75=true;pcall(function() local v626=v5:FindFirstChild("GameConfig");if (v626 and v626:IsA("ModuleScript")) then local v906,v907=pcall(require,v626);if (v906 and v78(v907)) then v74=v907;end end end);if ( not v74 and (type(getgc)=="function")) then pcall(function() for v944,v945 in ipairs(getgc(true)) do if v78(v945) then v74=v945;break;end end end);end return v74;end;local function v80() if v15._sprintMod then return v15._sprintMod;end if (type(getgc)~="function") then return nil;end pcall(function() for v823,v824 in ipairs(getgc(true)) do if (type(v824)=="table") then local v946=rawget(v824,"update");local v947=rawget(v824,"get");local v948=rawget(v824,"spend");local v949=rawget(v824,"reset");if ((type(v946)=="function") and (type(v947)=="function") and (type(v948)=="function") and (type(v949)=="function")) then local v1020,v1021=pcall(v947,v824);if (v1020 and (type(v1021)=="table") and (v1021.stamina~=nil) and (v1021.staminaMax~=nil) and (v1021.exhausted~=nil)) then v15._sprintMod=v824;break;end v1020,v1021=pcall(v947);if (v1020 and (type(v1021)=="table") and (v1021.stamina~=nil) and (v1021.staminaMax~=nil)) then v15._sprintMod=v824;break;end end end end end);return v15._sprintMod;end v15.ApplyPickupHold=function() local v419=v17("Hold_Mult",1);local v420=v16("Hold_Instant",false);local v421=tostring(v420)   .. ":"   .. tostring(v419) ;local v422=v15.FindLootModule(false);if  not v422 then v422=v15.FindLootModule(true);end if v422 then if ( not v76 and (type(v422.pickupHold)=="function")) then v76=v422.pickupHold;end if v420 then v422.PickupHoldMin=0;v422.PickupHoldMax=0;v422.pickupHold=function() return 0;end;else v422.PickupHoldMin=2 * v419 ;v422.PickupHoldMax=7 * v419 ;if v76 then v422.pickupHold=function(v1036,v1037) local v1038,v1039=pcall(v76,v422,v1037);if ( not v1038 or (type(v1039)~="number")) then v1038,v1039=pcall(v76,v1037);end if (type(v1039)=="number") then return v1039 * v419 ;end return (v20.PickupHoldMin or 2) * v419 ;end;end end v20.PickupHoldMin=v422.PickupHoldMin or v20.PickupHoldMin ;v20.PickupHoldMax=v422.PickupHoldMax or v20.PickupHoldMax ;elseif v420 then v20.PickupHoldMin=0;v20.PickupHoldMax=0;else v20.PickupHoldMin=2 * v419 ;v20.PickupHoldMax=7 * v419 ;end local function v423(v627) if ( not v627 or  not v627:IsA("ProximityPrompt")) then return;end if v420 then v627.HoldDuration=0;else if (v627:GetAttribute("FH_BaseHold")==nil) then v627:SetAttribute("FH_BaseHold",v627.HoldDuration);end local v909=v627:GetAttribute("FH_BaseHold") or 1 ;v627.HoldDuration=math.max(0,v909 * v419 );end end local v424=v42();if v424 then for v911,v912 in ipairs(v424:GetDescendants()) do if v912:IsA("ProximityPrompt") then pcall(v423,v912);end end end if  not _promptHooked then _promptHooked=true;v3.DescendantAdded:Connect(function(v913) if (v913:IsA("ProximityPrompt") and v16("Hold_Instant",false)) then task.defer(function() pcall(v423,v913);end);end end);end _holdAppliedKey=v421;return v422~=nil ;end;local v82=0;local v83={Rare=true,Mythic=true,Legendary=true,Secret=true,Boundless=true};local function v84(v425) if ( not v425 or  not v425:IsA("ProximityPrompt")) then return false;end pcall(function() v425.RequiresLineOfSight=false;v425.HoldDuration=0;v425.Enabled=true;if v16("PickupAura_Enabled",false) then v425.MaxActivationDistance=math.max(v425.MaxActivationDistance,v17("PickupAura_Range",50));elseif v16("Loot_ThroughWall",false) then v425.MaxActivationDistance=math.max(v425.MaxActivationDistance,v17("Loot_ThroughWallRange",30));end end);if (type(fireproximityprompt)=="function") then local v827=pcall(fireproximityprompt,v425);if v827 then return true;end v827=pcall(fireproximityprompt,v425,1);return v827;end return false;end v15.PickupAuraTick=function(v426) if  not v16("PickupAura_Enabled",false) then return;end v82=(v82 or 0) + (v426 or 0.03) ;local v427=v17("PickupAura_Delay",0.12);if (v82<v427) then return;end v82=0;local v428=v6.Character;local v429=v428 and (v428:FindFirstChild("HumanoidRootPart") or v428.PrimaryPart) ;if  not v429 then return;end local v430=v17("PickupAura_Range",50);local v431=v16("PickupAura_RareOnly",false);local v432=v3:FindFirstChild("MyLoot");if  not v432 then return;end local v433=v429.Position;for v631,v632 in ipairs(v432:GetChildren()) do local v633=v37(v632);if  not v633 then v633=v433;end local v634=(v633-v433).Magnitude;if (v634<=v430) then local v915=true;if v431 then local v1005=v31(v632);v915=v83[v1005]==true ;end if v915 then for v1023,v1024 in ipairs(v632:GetDescendants()) do if v1024:IsA("ProximityPrompt") then pcall(function() v1024.RequiresLineOfSight=false;v1024.MaxActivationDistance=math.max(v1024.MaxActivationDistance,v430);v1024.HoldDuration=0;v1024.Enabled=true;end);v84(v1024);if (type(fireproximityprompt)=="function") then pcall(fireproximityprompt,v1024,1);pcall(fireproximityprompt,v1024);end end end end end end end;local v86=0;local v87=false;local function v88(v434,v435) if ( not v434 or  not v434:IsA("ProximityPrompt")) then return;end pcall(function() if (v434:GetAttribute("FH_BaseLOS")==nil) then v434:SetAttribute("FH_BaseLOS",(v434.RequiresLineOfSight and 1) or 0 );v434:SetAttribute("FH_BaseDist",v434.MaxActivationDistance);end v434.RequiresLineOfSight=false;v434.MaxActivationDistance=math.max(v434.MaxActivationDistance,v435);v434.Enabled=true;end);end v15.LootThroughWallTick=function(v436) if  not v16("Loot_ThroughWall",false) then return;end v86=(v86 or 0) + (v436 or 0.03) ;if (v86<0.5) then return;end v86=0;local v437=v17("Loot_ThroughWallRange",30);local v438=v3:FindFirstChild("MyLoot");if  not v438 then return;end for v638,v639 in ipairs(v438:GetChildren()) do for v828,v829 in ipairs(v639:GetDescendants()) do if v829:IsA("ProximityPrompt") then v88(v829,v437);end end end if  not v87 then v87=true;v438.DescendantAdded:Connect(function(v916) if (v916:IsA("ProximityPrompt") and v16("Loot_ThroughWall",false)) then task.defer(function() v88(v916,v17("Loot_ThroughWallRange",30));end);end end);end end;v15.ApplyInfStamina=function() local v439=v16("Util_InfStamina",false);pcall(function() if v439 then v6:SetAttribute("AdminInfStamina",true);elseif (v6:GetAttribute("AdminInfStamina")==true) then v6:SetAttribute("AdminInfStamina",nil);end end);if  not v439 then return false;end pcall(function() local v640=os.time() + 3600 ;local v641=v5:FindFirstChild("ServerClock");if (v641 and v641:IsA("ModuleScript")) then local v917,v918=pcall(require,v641);if (v917 and (type(v918)=="table") and (type(v918.now)=="function")) then local v1006=v918.now();if (type(v1006)=="number") then v640=v1006 + 3600 ;end end end v6:SetAttribute("EnergyUntil",v640);end);local v440=v80();if v440 then pcall(function() if ( not v15._spendHooked and (type(v440.spend)=="function")) then v15._origSpend=v440.spend;v440.spend=function() return;end;v15._spendHooked=true;end if (type(v440.get)=="function") then local v1010,v1011=pcall(v440.get,v440);if  not v1010 then v1010,v1011=pcall(v440.get);end if (v1010 and (type(v1011)=="table") and (type(v1011.staminaMax)=="number")) then end end if (type(v440.reset)=="function") then if  not v15._stamResetOnce then v15._stamResetOnce=true;pcall(v440.reset,v440);pcall(v440.reset);end end end);end return true;end;local v91={};local v92=nil;local v93=false;local v94=nil;local v95={"loot","item","pick","pickup","grab","drop","rarity","inventory","bag","extract","sell","spawn","reward","crate","hold","carry","gold","plutonium","secret","boundless"};local function v96(v441) v441=string.lower(tostring(v441 or "" ));for v642,v643 in ipairs(v95) do if v441:find(v643,1,true) then return true;end end return false;end local function v97(v442) local v443=typeof(v442);if (v443=="Instance") then return v442:GetFullName();end if ((v443=="string") or (v443=="number") or (v443=="boolean")) then return tostring(v442);end if (v443=="table") then local v830={};local v831=0;for v919,v920 in pairs(v442) do v831=v831 + 1 ;if (v831>8) then v830[ #v830 + 1 ]="...";break;end v830[ #v830 + 1 ]=tostring(v919)   .. "="   .. v97(v920) ;end return "{"   .. table.concat(v830,", ")   .. "}" ;end return v443;end v15.ScanRemotes=function() local v444={};local function v445(v644) if (v644:IsA("RemoteEvent") or v644:IsA("RemoteFunction") or v644:IsA("UnreliableRemoteEvent")) then v444[ #v444 + 1 ]={class=v644.ClassName,name=v644.Name,path=v644:GetFullName(),lootish=v96(v644.Name) or v96(v644:GetFullName()) };end end for v645,v646 in ipairs(game:GetDescendants()) do pcall(v445,v646);end table.sort(v444,function(v647,v648) if (v647.lootish~=v648.lootish) then return v647.lootish;end return v647.path<v648.path ;end);print("[remote scan]");local v446=0;for v649,v650 in ipairs(v444) do if v650.lootish then v446=v446 + 1 ;print(string.format("[LOOT?] %s | %s",v650.class,v650.path));end end print(string.format("[remote scan] total=%d lootish=%d", #v444,v446));v15._remoteList=v444;return v444;end;v15.DumpLastRemote=function() if  not v92 then print("[hooks] nenhum remote capturado ainda");return;end print("[last remote]");print("path:",v92.path);print("method:",v92.method);print("args:");for v651,v652 in ipairs(v92.args or {} ) do print(string.format("  [%d] %s",v651,v97(v652)));end end;local function v100(v448) if  not v16("Hook_BlockPickupTime",false) then return v448;end for v653,v654 in ipairs(v448) do if ((type(v654)=="number") and (v654>0.05) and (v654<15)) then v448[v653]=0;end end return v448;end v15.HookLootRemotes=function() if v93 then print("[hooks] namecall ja ativo");return true;end if ((type(hookmetamethod)~="function") or (type(getnamecallmethod)~="function")) then print("[hooks] executor sem hookmetamethod/getnamecallmethod");return false;end local v449=getrawmetatable(game);local v450=hookmetamethod(game,"__namecall",newcclosure(function(v655,...) local v656=getnamecallmethod();local v657={...};local v658=(typeof(v655)=="Instance") and (v655:IsA("RemoteEvent") or v655:IsA("RemoteFunction") or v655:IsA("UnreliableRemoteEvent")) ;if (v658 and ((v656=="FireServer") or (v656=="InvokeServer"))) then local v924="";pcall(function() v924=v655:GetFullName();end);local v925=v96(v655.Name) or v96(v924) ;local v926=v16("Hook_LogAll",false);if (v925 or v926) then v92={path=v924,method=v656,args=v657,time=os.clock()};if ( #v91>80) then table.remove(v91,1);end v91[ #v91 + 1 ]=v92;if (v925 or v926) then print(string.format("[remote] %s %s (%d args)",v656,v924, #v657));for v1049,v1050 in ipairs(v657) do print(string.format("  [%d] %s",v1049,v97(v1050)));end end end if (v925 and v16("Hook_BlockPickupTime",false)) then v657=v100(v657);return old(v655,table.unpack(v657));end end return old(v655,...);end));v94=v450;v93=true;print("[hooks] __namecall hook ativo");v15.ScanRemotes();return true;end;local v102=nil;local function v103() if v102 then return;end v102={Brightness=v4.Brightness,ClockTime=v4.ClockTime,FogEnd=v4.FogEnd,FogStart=v4.FogStart,GlobalShadows=v4.GlobalShadows,OutdoorAmbient=v4.OutdoorAmbient,Ambient=v4.Ambient};end local function v104() if  not v102 then return;end pcall(function() v4.Brightness=v102.Brightness;v4.ClockTime=v102.ClockTime;v4.FogEnd=v102.FogEnd;v4.FogStart=v102.FogStart;v4.GlobalShadows=v102.GlobalShadows;v4.OutdoorAmbient=v102.OutdoorAmbient;v4.Ambient=v102.Ambient;end);end local function v105() v103();if v16("Util_Fullbright",false) then v4.Brightness=v17("Util_Brightness",2);v4.ClockTime=v17("Util_ClockTime",14);v4.Ambient=Color3.fromRGB(200,200,200);v4.OutdoorAmbient=Color3.fromRGB(200,200,200);v4.FogEnd=100000;end if v16("Util_NoShadows",false) then v4.GlobalShadows=false;end if v16("Util_NoFog",false) then v4.FogEnd=100000;v4.FogStart=0;end for v673,v674 in ipairs(v4:GetChildren()) do if (v674:IsA("BlurEffect") and v16("Util_NoBlur",false)) then v674.Enabled=false;v674.Size=0;end if v16("Util_NoBloom",false) then if (v674:IsA("BloomEffect") or v674:IsA("ColorCorrectionEffect") or v674:IsA("SunRaysEffect") or v674:IsA("DepthOfFieldEffect")) then v674.Enabled=false;end end end end local v106=v2.Heartbeat:Connect(function(v451) if (v16("Util_Fullbright",false) or v16("Util_NoShadows",false) or v16("Util_NoFog",false) or v16("Util_NoBlur",false) or v16("Util_NoBloom",false)) then pcall(v105);end if (v16("Util_CustomFOV",false) and v7) then v7.FieldOfView=v17("Util_FOV",70);end if v16("Util_ZoomUnlock",false) then pcall(function() v6.CameraMaxZoomDistance=400;v6.CameraMinZoomDistance=0.5;end);end if v16("Util_InfStamina",false) then v15._stamAcc=(v15._stamAcc or 0) + (v451 or 0.016) ;if (v15._stamAcc>=0.25) then v15._stamAcc=0;pcall(v15.ApplyInfStamina);end end if v16("PickupAura_Enabled",false) then pcall(v15.PickupAuraTick,v451);end if v16("Loot_ThroughWall",false) then pcall(v15.LootThroughWallTick,v451);end end);task.defer(function() task.wait(1);pcall(function() if v15.FindLootModule then v15.FindLootModule(true);end if v15.ApplyPickupHold then v15.ApplyPickupHold();end end);end);function onUnload() pcall(function() if v49 then v49:Disconnect();end end);pcall(function() if v73 then v73:Disconnect();end end);pcall(function() if v106 then v106:Disconnect();end end);pcall(v104);pcall(function() if v45 then v45:Disconnect();end if v46 then v46:Disconnect();end end);pcall(function() for v842 in pairs(v39) do v40(v842);end end);pcall(function() for v843,v844 in pairs(v66) do v69(v844);end end);pcall(function() if v15._botDraw then for v961,v962 in pairs(v15._botDraw) do v69(v962);end end end);pcall(function() for v845,v846 in ipairs(v52) do pcall(function() v846:Remove();end);end end);end task.spawn(function() local v452,v453=nil,nil;while true do local v675=v16("Hold_Instant",false);local v676=v17("Hold_Mult",1);if ((v675~=v452) or (v676~=v453)) then v452=v675;v453=v676;pcall(function() if v15.ApplyPickupHold then v15.ApplyPickupHold();end end);end if v16("Util_InfStamina",false) then pcall(function() if v15.ApplyInfStamina then v15.ApplyInfStamina();end end);end task.wait(0.4);end end);print("[fwter] late ui loaded");
+local Theme = {
+	Primary = Color3.fromRGB(48, 48, 52),
+	Secondary = Color3.fromRGB(58, 58, 62),
+	Component = Color3.fromRGB(68, 68, 74),
+	Interactables = Color3.fromRGB(78, 78, 84),
+	Tab = Color3.fromRGB(210, 210, 214),
+	Title = Color3.fromRGB(235, 235, 238),
+	Description = Color3.fromRGB(180, 180, 186),
+	Shadow = Color3.fromRGB(20, 20, 22),
+	Outline = Color3.fromRGB(90, 90, 96),
+	Icon = Color3.fromRGB(220, 220, 224),
+}
+
+local Type, Blur = nil
+local LocalPlayer = GetService(game, "Players").LocalPlayer
+local Services = {
+	Insert = GetService(game, "InsertService");
+	Tween = GetService(game, "TweenService");
+	Run = GetService(game, "RunService");
+	Input = GetService(game, "UserInputService");
+}
+local Player = {
+	Mouse = LocalPlayer:GetMouse();
+	GUI = LocalPlayer.PlayerGui;
+}
+
+local function isLMB(Input)
+	return Input.UserInputType == Enum.UserInputType.MouseButton1
+		or Input.UserInputType == Enum.UserInputType.Touch
+end
+
+local function isMove(Input)
+	return Input.UserInputType == Enum.UserInputType.MouseMovement
+		or Input.UserInputType == Enum.UserInputType.Touch
+end
+
+local Tween = function(Object, Speed, Properties, Info)
+	local Style, Direction
+	if Info then
+		Style, Direction = Info["EasingStyle"], Info["EasingDirection"]
+	else
+		Style, Direction = Enum.EasingStyle.Sine, Enum.EasingDirection.Out
+	end
+	return Services.Tween:Create(Object, TweenInfo.new(Speed, Style, Direction), Properties):Play()
+end
+
+local SetProperty = function(Object, Properties)
+	for Index, Property in next, Properties do
+		Object[Index] = Property
+	end
+	return Object
+end
+
+local Multiply = function(Value, Amount)
+	return UDim2.new(
+		Value.X.Scale * Amount,
+		Value.X.Offset * Amount,
+		Value.Y.Scale * Amount,
+		Value.Y.Offset * Amount
+	)
+end
+
+local Color = function(Color, Factor, Mode)
+	Mode = Mode or Setup.ThemeMode
+	if Mode == "Light" then
+		return Color3.fromRGB((Color.R * 255) - Factor, (Color.G * 255) - Factor, (Color.B * 255) - Factor)
+	else
+		return Color3.fromRGB((Color.R * 255) + Factor, (Color.G * 255) + Factor, (Color.B * 255) + Factor)
+	end
+end
+
+local Drag = function(Canvas)
+	if not Canvas then return end
+	local Dragging, DragInput, Start, StartPosition
+	local function Update(input)
+		local delta = input.Position - Start
+		Canvas.Position = UDim2.new(
+			StartPosition.X.Scale, StartPosition.X.Offset + delta.X,
+			StartPosition.Y.Scale, StartPosition.Y.Offset + delta.Y
+		)
+	end
+	Connect(Canvas.InputBegan, function(Input)
+		if isLMB(Input) and not Type then
+			Dragging = true
+			Start = Input.Position
+			StartPosition = Canvas.Position
+			Connect(Input.Changed, function()
+				if Input.UserInputState == Enum.UserInputState.End then
+					Dragging = false
+				end
+			end)
+		end
+	end)
+	Connect(Canvas.InputChanged, function(Input)
+		if isMove(Input) and not Type then
+			DragInput = Input
+		end
+	end)
+	Connect(Services.Input.InputChanged, function(Input)
+		if Input == DragInput and Dragging and not Type then
+			Update(Input)
+		end
+	end)
+end
+
+Resizing = {
+	TopLeft = { X = Vector2.new(-1, 0), Y = Vector2.new(0, -1)};
+	TopRight = { X = Vector2.new(1, 0), Y = Vector2.new(0, -1)};
+	BottomLeft = { X = Vector2.new(-1, 0), Y = Vector2.new(0, 1)};
+	BottomRight = { X = Vector2.new(1, 0), Y = Vector2.new(0, 1)};
+}
+
+Resizeable = function(Tab, Minimum, Maximum)
+	task.spawn(function()
+		local MousePos, Size, UIPos = nil, nil, nil
+		if Tab and Tab:FindFirstChild("Resize") then
+			local Positions = Tab:FindFirstChild("Resize")
+			for _, Types in next, Positions:GetChildren() do
+				Connect(Types.InputBegan, function(Input)
+					if isLMB(Input) then
+						Type = Types
+						MousePos = Vector2.new(Input.Position.X, Input.Position.Y)
+						Size = Tab.AbsoluteSize
+						UIPos = Tab.Position
+					end
+				end)
+				Connect(Types.InputEnded, function(Input)
+					if isLMB(Input) then
+						Type = nil
+					end
+				end)
+			end
+		end
+		local Resize = function(Delta)
+			if Type and MousePos and Size and UIPos and Tab:FindFirstChild("Resize")[Type.Name] == Type then
+				local Mode = Resizing[Type.Name]
+				local NewSize = Vector2.new(Size.X + Delta.X * Mode.X.X, Size.Y + Delta.Y * Mode.Y.Y)
+				NewSize = Vector2.new(math.clamp(NewSize.X, Minimum.X, Maximum.X), math.clamp(NewSize.Y, Minimum.Y, Maximum.Y))
+				local AnchorOffset = Vector2.new(Tab.AnchorPoint.X * Size.X, Tab.AnchorPoint.Y * Size.Y)
+				local NewAnchorOffset = Vector2.new(Tab.AnchorPoint.X * NewSize.X, Tab.AnchorPoint.Y * NewSize.Y)
+				local DeltaAnchorOffset = NewAnchorOffset - AnchorOffset
+				Tab.Size = UDim2.new(0, NewSize.X, 0, NewSize.Y)
+				Tab.Position = UDim2.new(
+					UIPos.X.Scale,
+					UIPos.X.Offset + DeltaAnchorOffset.X * Mode.X.X,
+					UIPos.Y.Scale,
+					UIPos.Y.Offset + DeltaAnchorOffset.Y * Mode.Y.Y
+				)
+			end
+		end
+		Connect(Services.Input.InputChanged, function(Input)
+			if Type and isMove(Input) then
+				local pos = Vector2.new(Input.Position.X, Input.Position.Y)
+				Resize(pos - MousePos)
+			end
+		end)
+	end)
+end
+
+if identifyexecutor then
+	Screen = Services.Insert:LoadLocalAsset("rbxassetid://18490507748")
+	local okBlur, blurMod = pcall(function()
+		return loadstring(game:HttpGet("https://raw.githubusercontent.com/lxte/lates-lib/main/Assets/Blur.lua"))()
+	end)
+	Blur = okBlur and blurMod or { new = function() return { root = Instance.new("Folder") } end }
+else
+	Screen = script.Parent
+	Blur = { new = function() return { root = Instance.new("Folder") } end }
+end
+
+Screen.Main.Visible = false
+xpcall(function()
+	Screen.Parent = game.CoreGui
+end, function()
+	Screen.Parent = Player.GUI
+end)
+
+local Animations = {}
+local Blurs = {}
+local Components = Screen:FindFirstChild("Components")
+local Library = {}
+local StoredInfo = { Sections = {}, Tabs = {} }
+
+function Animations:Open(Window, Transparency, UseCurrentSize)
+	local Original = (UseCurrentSize and Window.Size) or Setup.Size
+	local Multiplied = Multiply(Original, 1.1)
+	local Shadow = Window:FindFirstChildOfClass("UIStroke")
+	SetProperty(Shadow, { Transparency = 1 })
+	SetProperty(Window, { Size = Multiplied, GroupTransparency = 1, Visible = true })
+	Tween(Shadow, .25, { Transparency = 0.5 })
+	Tween(Window, .25, { Size = Original, GroupTransparency = Transparency or 0 })
+end
+
+function Animations:Close(Window)
+	local Original = Window.Size
+	local Multiplied = Multiply(Original, 1.1)
+	local Shadow = Window:FindFirstChildOfClass("UIStroke")
+	SetProperty(Window, { Size = Original })
+	Tween(Shadow, .25, { Transparency = 1 })
+	Tween(Window, .25, { Size = Multiplied, GroupTransparency = 1 })
+	task.wait(.25)
+	Window.Size = Original
+	Window.Visible = false
+end
+
+function Animations:Component(Component, Custom)
+	Connect(Component.InputBegan, function()
+		if Custom then
+			Tween(Component, .25, { Transparency = .85 })
+		else
+			Tween(Component, .25, { BackgroundColor3 = Color(Theme.Component, 5, Setup.ThemeMode) })
+		end
+	end)
+	Connect(Component.InputEnded, function()
+		if Custom then
+			Tween(Component, .25, { Transparency = 1 })
+		else
+			Tween(Component, .25, { BackgroundColor3 = Theme.Component })
+		end
+	end)
+end
+
+function Library:CreateWindow(Settings)
+	local Window = Clone(Screen:WaitForChild("Main"))
+	local Sidebar = Window:FindFirstChild("Sidebar")
+	local Holder = Window:FindFirstChild("Main")
+	local BG = Window:FindFirstChild("BackgroundShadow")
+	local Tab = Sidebar:FindFirstChild("Tab")
+	local Options = {}
+	local Examples = {}
+	local Opened = true
+	local Maximized = false
+	local BlurEnabled = false
+
+	for _, Example in next, Window:GetDescendants() do
+		if Example.Name:find("Example") and not Examples[Example.Name] then
+			Examples[Example.Name] = Example
+		end
+	end
+
+	Drag(Window)
+	local minSize = Services.Input.TouchEnabled and Vector2.new(320, 240) or Vector2.new(411, 271)
+	Resizeable(Window, minSize, Vector2.new(9e9, 9e9))
+	Setup.Transparency = Settings.Transparency or 0
+	Setup.Size = Settings.Size
+	Setup.ThemeMode = Settings.Theme or "Dark"
+
+	if Settings.Blurring then
+		Blurs[Settings.Title] = Blur.new(Window, 5)
+		BlurEnabled = true
+	end
+	if Settings.MinimizeKeybind then
+		Setup.Keybind = Settings.MinimizeKeybind
+	end
+
+	-- floating restore bubble when minimized
+	local BubbleGui = Instance.new("ScreenGui")
+	BubbleGui.Name = "fwter_restore_bubble"
+	BubbleGui.ResetOnSpawn = false
+	BubbleGui.IgnoreGuiInset = true
+	BubbleGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	BubbleGui.DisplayOrder = 999
+	BubbleGui.Enabled = false
+	xpcall(function()
+		BubbleGui.Parent = game:GetService("CoreGui")
+	end, function()
+		BubbleGui.Parent = Player.GUI
+	end)
+
+	local Bubble = Instance.new("ImageButton")
+	Bubble.Name = "Restore"
+	Bubble.AnchorPoint = Vector2.new(0.5, 0.5)
+	Bubble.Position = UDim2.new(1, -48, 0.5, 0)
+	Bubble.Size = UDim2.fromOffset(54, 54)
+	Bubble.BackgroundColor3 = Color3.fromRGB(70, 70, 76)
+	Bubble.AutoButtonColor = true
+	Bubble.Image = ""
+	Bubble.Parent = BubbleGui
+
+	local BubbleCorner = Instance.new("UICorner")
+	BubbleCorner.CornerRadius = UDim.new(1, 0)
+	BubbleCorner.Parent = Bubble
+
+	local BubbleStroke = Instance.new("UIStroke")
+	BubbleStroke.Color = Color3.fromRGB(160, 160, 168)
+	BubbleStroke.Thickness = 1.5
+	BubbleStroke.Parent = Bubble
+
+	local BubbleIcon = Instance.new("ImageLabel")
+	BubbleIcon.BackgroundTransparency = 1
+	BubbleIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+	BubbleIcon.Position = UDim2.fromScale(0.5, 0.5)
+	BubbleIcon.Size = UDim2.fromOffset(28, 28)
+	BubbleIcon.Image = "rbxassetid://7733960981" -- list/menu style
+	BubbleIcon.ImageColor3 = Color3.fromRGB(230, 230, 234)
+	BubbleIcon.Parent = Bubble
+
+	-- drag bubble (touch + mouse)
+	do
+		local dragging, start, startPos
+		Bubble.InputBegan:Connect(function(Input)
+			if isLMB(Input) then
+				dragging = true
+				start = Input.Position
+				startPos = Bubble.Position
+				Input.Changed:Connect(function()
+					if Input.UserInputState == Enum.UserInputState.End then
+						dragging = false
+					end
+				end)
+			end
+		end)
+		Services.Input.InputChanged:Connect(function(Input)
+			if dragging and isMove(Input) then
+				local delta = Input.Position - start
+				Bubble.Position = UDim2.new(
+					startPos.X.Scale, startPos.X.Offset + delta.X,
+					startPos.Y.Scale, startPos.Y.Offset + delta.Y
+				)
+			end
+		end)
+	end
+
+	local function applyChromeIcons()
+		local iconMap = {
+			Close = "rbxassetid://7743878857",
+			Minimize = "rbxassetid://7733717447",
+			Maximize = "rbxassetid://7733774602",
+		}
+		for _, Button in next, Sidebar.Top.Buttons:GetChildren() do
+			if Button:IsA("GuiButton") or Button:IsA("Frame") then
+				local Name = Button.Name
+				local imgId = iconMap[Name]
+				if imgId then
+					local img = Button:FindFirstChildWhichIsA("ImageLabel", true)
+						or Button:FindFirstChildWhichIsA("ImageButton", true)
+					if img then
+						img.Image = imgId
+						img.ImageColor3 = Theme.Icon
+					elseif Button:IsA("ImageButton") then
+						Button.Image = imgId
+						Button.ImageColor3 = Theme.Icon
+					end
+					if Button:IsA("GuiObject") then
+						pcall(function()
+							Button.BackgroundColor3 = Theme.Component
+						end)
+					end
+				end
+			end
+		end
+		pcall(function()
+			Window.BackgroundColor3 = Theme.Primary
+			if Holder then Holder.BackgroundColor3 = Theme.Secondary end
+		end)
+	end
+	applyChromeIcons()
+
+	local function showBubble(show)
+		BubbleGui.Enabled = show and true or false
+	end
+
+	local Close = function()
+		if Opened then
+			if BlurEnabled and Blurs[Settings.Title] and Blurs[Settings.Title].root then
+				Blurs[Settings.Title].root.Parent = nil
+			end
+			Opened = false
+			Animations:Close(Window)
+			Window.Visible = false
+			showBubble(false)
+		else
+			Animations:Open(Window, Setup.Transparency)
+			Opened = true
+			showBubble(false)
+			if BlurEnabled and Blurs[Settings.Title] and Blurs[Settings.Title].root then
+				Blurs[Settings.Title].root.Parent = workspace.CurrentCamera
+			end
+		end
+	end
+
+	local Minimize = function()
+		Opened = false
+		Window.Visible = false
+		if BlurEnabled and Blurs[Settings.Title] and Blurs[Settings.Title].root then
+			Blurs[Settings.Title].root.Parent = nil
+		end
+		showBubble(true)
+	end
+
+	local Restore = function()
+		if Opened and Window.Visible then return end
+		Animations:Open(Window, Setup.Transparency)
+		Opened = true
+		showBubble(false)
+		if BlurEnabled and Blurs[Settings.Title] and Blurs[Settings.Title].root then
+			Blurs[Settings.Title].root.Parent = workspace.CurrentCamera
+		end
+	end
+
+	-- click bubble restores (ignore pure drag with small movement threshold)
+	do
+		local downPos
+		Bubble.InputBegan:Connect(function(Input)
+			if isLMB(Input) then downPos = Input.Position end
+		end)
+		Bubble.InputEnded:Connect(function(Input)
+			if isLMB(Input) and downPos then
+				local d = (Input.Position - downPos).Magnitude
+				if d < 12 then
+					Restore()
+				end
+			end
+		end)
+	end
+
+	Options.ToggleWindow = Close
+	Options.MinimizeWindow = Minimize
+	Options.RestoreWindow = Restore
+
+	for _, Button in next, Sidebar.Top.Buttons:GetChildren() do
+		if Button:IsA("TextButton") or Button:IsA("ImageButton") then
+			local Name = Button.Name
+			Animations:Component(Button, true)
+			Connect(Button.MouseButton1Click, function()
+				if Name == "Close" then
+					Close()
+				elseif Name == "Maximize" then
+					if Maximized then
+						Maximized = false
+						Tween(Window, .15, { Size = Setup.Size })
+					else
+						Maximized = true
+						Tween(Window, .15, { Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0.5, 0.5) })
+					end
+				elseif Name == "Minimize" then
+					Minimize()
+				end
+			end)
+		end
+	end
+
+	Services.Input.InputBegan:Connect(function(Input, Focused)
+		if (Input == Setup.Keybind or Input.KeyCode == Setup.Keybind) and not Focused then
+			Close()
+		end
+	end)
+
+	function Options:SetTab(Name)
+		for _, Button in next, Tab:GetChildren() do
+			if Button:IsA("TextButton") then
+				local OpenedB, SameName = Button.Value, (Button.Name == Name)
+				local Padding = Button:FindFirstChildOfClass("UIPadding")
+				if SameName and not OpenedB.Value then
+					Tween(Padding, .25, { PaddingLeft = UDim.new(0, 25) })
+					Tween(Button, .25, { BackgroundTransparency = 0.9, Size = UDim2.new(1, -15, 0, 30) })
+					SetProperty(OpenedB, { Value = true })
+				elseif not SameName and OpenedB.Value then
+					Tween(Padding, .25, { PaddingLeft = UDim.new(0, 20) })
+					Tween(Button, .25, { BackgroundTransparency = 1, Size = UDim2.new(1, -44, 0, 30) })
+					SetProperty(OpenedB, { Value = false })
+				end
+			end
+		end
+		for _, Main in next, Holder:GetChildren() do
+			if Main:IsA("CanvasGroup") then
+				local OpenedM, SameName = Main.Value, (Main.Name == Name)
+				local Scroll = Main:FindFirstChild("ScrollingFrame")
+				if SameName and not OpenedM.Value then
+					OpenedM.Value = true
+					Main.Visible = true
+					Tween(Main, .3, { GroupTransparency = 0 })
+					Tween(Scroll["UIPadding"], .3, { PaddingTop = UDim.new(0, 5) })
+				elseif not SameName and OpenedM.Value then
+					OpenedM.Value = false
+					Tween(Main, .15, { GroupTransparency = 1 })
+					Tween(Scroll["UIPadding"], .15, { PaddingTop = UDim.new(0, 15) })
+					task.delay(.2, function()
+						Main.Visible = false
+					end)
+				end
+			end
+		end
+	end
+
+	function Options:AddTabSection(Settings)
+		local Example = Examples["SectionExample"]
+		local Section = Clone(Example)
+		StoredInfo["Sections"][Settings.Name] = Settings.Order
+		SetProperty(Section, {
+			Parent = Example.Parent,
+			Text = Settings.Name,
+			Name = Settings.Name,
+			LayoutOrder = Settings.Order,
+			Visible = true
+		})
+	end
+
+	function Options:AddTab(Settings)
+		if StoredInfo["Tabs"][Settings.Title] then
+			error("[UI LIB]: A tab with the same name has already been created")
+		end
+		local Example, MainExample = Examples["TabButtonExample"], Examples["MainExample"]
+		local Section = StoredInfo["Sections"][Settings.Section]
+		local Main = Clone(MainExample)
+		local TabB = Clone(Example)
+		if not Settings.Icon then
+			Destroy(TabB["ICO"])
+		else
+			SetProperty(TabB["ICO"], { Image = Settings.Icon })
+		end
+		StoredInfo["Tabs"][Settings.Title] = { TabB }
+		SetProperty(TabB["TextLabel"], { Text = Settings.Title })
+		SetProperty(Main, { Parent = MainExample.Parent, Name = Settings.Title })
+		SetProperty(TabB, {
+			Parent = Example.Parent,
+			LayoutOrder = Section or #StoredInfo["Sections"] + 1,
+			Name = Settings.Title,
+			Visible = true,
+		})
+		TabB.MouseButton1Click:Connect(function()
+			Options:SetTab(TabB.Name)
+		end)
+		return Main.ScrollingFrame
+	end
+
+	function Options:Notify(Settings)
+		local Notification = Clone(Components["Notification"])
+		local Title, Description = Options:GetLabels(Notification)
+		local Timer = Notification["Timer"]
+		SetProperty(Title, { Text = Settings.Title })
+		SetProperty(Description, { Text = Settings.Description })
+		SetProperty(Notification, { Parent = Screen["Frame"] })
+		task.spawn(function()
+			local Duration = Settings.Duration or 2
+			Animations:Open(Notification, Setup.Transparency, true)
+			Tween(Timer, Duration, { Size = UDim2.new(0, 0, 0, 4) })
+			task.wait(Duration)
+			Animations:Close(Notification)
+			task.wait(1)
+			Notification:Destroy()
+		end)
+	end
+
+	function Options:GetLabels(Component)
+		local Labels = Component:FindFirstChild("Labels")
+		return Labels.Title, Labels.Description
+	end
+
+	function Options:AddSection(Settings)
+		local Section = Clone(Components["Section"])
+		SetProperty(Section, { Text = Settings.Name, Parent = Settings.Tab, Visible = true })
+	end
+
+	function Options:AddButton(Settings)
+		local Button = Clone(Components["Button"])
+		local Title, Description = Options:GetLabels(Button)
+		Connect(Button.MouseButton1Click, Settings.Callback)
+		Animations:Component(Button)
+		SetProperty(Title, { Text = Settings.Title })
+		SetProperty(Description, { Text = Settings.Description or "" })
+		SetProperty(Button, { Name = Settings.Title, Parent = Settings.Tab, Visible = true })
+	end
+
+	function Options:AddToggle(Settings)
+		local Toggle = Clone(Components["Toggle"])
+		local Title, Description = Options:GetLabels(Toggle)
+		local On = Toggle["Value"]
+		local Main = Toggle["Main"]
+		local Circle = Main["Circle"]
+		local Set = function(Value)
+			if Value then
+				Tween(Main, .2, { BackgroundColor3 = Color3.fromRGB(153, 155, 255) })
+				Tween(Circle, .2, { BackgroundColor3 = Color3.fromRGB(255, 255, 255), Position = UDim2.new(1, -16, 0.5, 0) })
+			else
+				Tween(Main, .2, { BackgroundColor3 = Theme.Interactables })
+				Tween(Circle, .2, { BackgroundColor3 = Theme.Primary, Position = UDim2.new(0, 3, 0.5, 0) })
+			end
+			On.Value = Value
+		end
+		Connect(Toggle.MouseButton1Click, function()
+			local Value = not On.Value
+			Set(Value)
+			Settings.Callback(Value)
+		end)
+		Animations:Component(Toggle)
+		Set(Settings.Default)
+		SetProperty(Title, { Text = Settings.Title })
+		SetProperty(Description, { Text = Settings.Description or "" })
+		SetProperty(Toggle, { Name = Settings.Title, Parent = Settings.Tab, Visible = true })
+	end
+
+	function Options:AddSlider(Settings)
+		local Slider = Clone(Components["Slider"])
+		local Title, Description = Options:GetLabels(Slider)
+		local Main = Slider["Slider"]
+		local Amount = Main["Main"].Input
+		local Slide = Main["Slide"]
+		local Fire = Slide["Fire"]
+		local Fill = Slide["Highlight"]
+		local Active = false
+		local Value = Settings.Default or 0
+		local MinValue = Settings.MinValue or 0
+		local MaxValue = Settings.MaxValue or 100
+
+		local SetNumber = function(Number)
+			if Settings.AllowDecimals then
+				local Power = 10 ^ (Settings.DecimalAmount or 2)
+				Number = math.floor(Number * Power + 0.5) / Power
+			else
+				Number = math.round(Number)
+			end
+			return Number
+		end
+
+		local Update = function(Number)
+			local Scale = (Player.Mouse.X - Slide.AbsolutePosition.X) / Slide.AbsoluteSize.X
+			-- mobile: use last touch x from Input if available
+			if typeof(Number) == "number" then
+				-- ok
+			else
+				local touchX = Player.Mouse.X
+				Scale = (touchX - Slide.AbsolutePosition.X) / math.max(Slide.AbsoluteSize.X, 1)
+			end
+			Scale = math.clamp(Scale, 0, 1)
+			if Number then
+				Number = math.clamp(Number, MinValue, MaxValue)
+			end
+			local span = MaxValue - MinValue
+			Value = SetNumber(Number or (MinValue + Scale * span))
+			Amount.Text = tostring(Value)
+			local fillScale = (Value - MinValue) / math.max(span, 1e-6)
+			Fill.Size = UDim2.fromScale(fillScale, 1)
+			Settings.Callback(Value)
+		end
+
+		local Activate = function()
+			Active = true
+			repeat
+				task.wait()
+				Update()
+			until not Active
+		end
+
+		Connect(Amount.FocusLost, function()
+			Update(tonumber(Amount.Text) or MinValue)
+		end)
+		-- mobile + desktop start drag
+		Connect(Fire.InputBegan, function(Input)
+			if isLMB(Input) then
+				Activate()
+			end
+		end)
+		Connect(Fire.MouseButton1Down, Activate)
+		Connect(Services.Input.InputEnded, function(Input)
+			if isLMB(Input) then
+				Active = false
+			end
+		end)
+
+		local initScale = (Value - MinValue) / math.max(MaxValue - MinValue, 1e-6)
+		Fill.Size = UDim2.fromScale(initScale, 1)
+		Amount.Text = tostring(Value)
+		Animations:Component(Slider)
+		SetProperty(Title, { Text = Settings.Title })
+		SetProperty(Description, { Text = Settings.Description or "" })
+		SetProperty(Slider, { Name = Settings.Title, Parent = Settings.Tab, Visible = true })
+	end
+
+	SetProperty(Window, { Size = Settings.Size, Visible = true, Parent = Screen })
+	Animations:Open(Window, Settings.Transparency or 0)
+	return Options
+end
+
+return Library
+
+end)()
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+
+
+local Settings = {
+    Loot_Enabled = true,
+    Loot_MaxDist = 500,
+    Loot_TextSize = 14,
+    Loot_ShowDist = true,
+    Loot_ShowRarity = true,
+    Loot_ShowValue = true,
+    Loot_ShowChance = true,
+    Loot_ShowHold = true,
+    Loot_HideTools = true,
+    Loot_OnlySellable = false,
+    Loot_Common = true,
+    Loot_Uncommon = true,
+    Loot_Rare = true,
+    Loot_Mythic = true,
+    Loot_Legendary = true,
+    Loot_Secret = true,
+    Loot_Boundless = true,
+    PESP_Enabled = true,
+    PESP_TeamCheck = true,
+    PESP_Bots = true,
+    PESP_MaxDist = 2000,
+    PESP_Box = true,
+    PESP_Name = true,
+    PESP_Distance = true,
+    PESP_Highlight = true,
+    PESP_HL_Speed = 1.2,
+    PESP_ShowRole = true,
+    PESP_TextSize = 13,
+    Util_InfStamina = false,
+    Util_Fullbright = false,
+    Util_NoShadows = false,
+    Util_NoFog = false,
+    Util_NoBlur = false,
+    Util_NoBloom = false,
+    Util_Brightness = 2,
+    Util_ClockTime = 14,
+    Util_NoCameraShake = false,
+    Util_ZoomUnlock = false,
+    Util_CustomFOV = false,
+    Util_FOV = 70,
+    Hold_Mult = 1,
+    Hold_Instant = false,
+    PickupAura_Enabled = false,
+    PickupAura_Range = 50,
+    PickupAura_Delay = 0.12,
+    PickupAura_RareOnly = false,
+    Loot_ThroughWall = false,
+    Loot_ThroughWallRange = 30,
+}
+
+local isMobile = false
+pcall(function()
+    isMobile = game:GetService("UserInputService").TouchEnabled and not game:GetService("UserInputService").KeyboardEnabled
+end)
+
+local winSize = isMobile and UDim2.fromOffset(560, 420) or UDim2.fromOffset(680, 520)
+
+local UI = Library:CreateWindow({
+    Title = "fwter",
+    Size = winSize,
+    Transparency = 0.1,
+    MinimizeKeybind = Enum.KeyCode.LeftControl,
+    Blurring = false,
+    Theme = "Dark",
+})
+
+UI:AddTabSection({ Name = "Main", Order = 1 })
+local VisualsTab = UI:AddTab({ Title = "Visuals", Section = "Main" })
+local UtilitiesTab = UI:AddTab({ Title = "Utilities", Section = "Main" })
+local SettingsTab = UI:AddTab({ Title = "Settings", Section = "Main" })
+UI:SetTab("Visuals")
+
+UI:AddSection({ Name = "Loot ESP", Tab = VisualsTab })
+UI:AddToggle({ Title = "Enable Loot ESP", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Enabled = v end })
+UI:AddSlider({ Title = "Max Distance", Description = "", MinValue = 50, MaxValue = 5000, Default = 500, Tab = VisualsTab, Callback = function(v) Settings.Loot_MaxDist = v end })
+UI:AddSlider({ Title = "Text Size", Description = "", MinValue = 10, MaxValue = 24, Default = 14, Tab = VisualsTab, Callback = function(v) Settings.Loot_TextSize = v end })
+UI:AddToggle({ Title = "Show Distance", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_ShowDist = v end })
+UI:AddToggle({ Title = "Show Rarity", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_ShowRarity = v end })
+UI:AddToggle({ Title = "Show Value", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_ShowValue = v end })
+UI:AddToggle({ Title = "Show Drop Chance", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_ShowChance = v end })
+UI:AddToggle({ Title = "Show Pickup Hold", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_ShowHold = v end })
+UI:AddToggle({ Title = "Hide Tools", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_HideTools = v end })
+UI:AddToggle({ Title = "Only Sellable", Description = "", Default = false, Tab = VisualsTab, Callback = function(v) Settings.Loot_OnlySellable = v end })
+
+UI:AddSection({ Name = "Rarity Filter", Tab = VisualsTab })
+UI:AddToggle({ Title = "Common", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Common = v end })
+UI:AddToggle({ Title = "Uncommon", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Uncommon = v end })
+UI:AddToggle({ Title = "Rare", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Rare = v end })
+UI:AddToggle({ Title = "Mythic", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Mythic = v end })
+UI:AddToggle({ Title = "Legendary", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Legendary = v end })
+UI:AddToggle({ Title = "Secret", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Secret = v end })
+UI:AddToggle({ Title = "Boundless", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.Loot_Boundless = v end })
+
+UI:AddSection({ Name = "Player / Entity ESP", Tab = VisualsTab })
+UI:AddToggle({ Title = "Enable Player ESP", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Enabled = v end })
+UI:AddToggle({ Title = "Team Check", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_TeamCheck = v end })
+UI:AddToggle({ Title = "Entity ESP", Description = "Wendell, Krampus, etc", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Bots = v end })
+UI:AddSlider({ Title = "ESP Max Distance", Description = "", MinValue = 50, MaxValue = 10000, Default = 2000, Tab = VisualsTab, Callback = function(v) Settings.PESP_MaxDist = v end })
+UI:AddToggle({ Title = "Box", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Box = v end })
+UI:AddToggle({ Title = "Name", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Name = v end })
+UI:AddToggle({ Title = "Distance", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Distance = v end })
+UI:AddToggle({ Title = "Highlight / Chams", Description = "", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_Highlight = v end })
+UI:AddSlider({ Title = "Gradient Speed", Description = "", MinValue = 0.1, MaxValue = 5, Default = 1.2, DecimalAmount = 1, Tab = VisualsTab, Callback = function(v) Settings.PESP_HL_Speed = v end })
+UI:AddToggle({ Title = "Show Role", Description = "Killer / Survivor", Default = true, Tab = VisualsTab, Callback = function(v) Settings.PESP_ShowRole = v end })
+UI:AddSlider({ Title = "Text Size", Description = "", MinValue = 10, MaxValue = 22, Default = 13, Tab = VisualsTab, Callback = function(v) Settings.PESP_TextSize = v end })
+
+UI:AddSection({ Name = "World", Tab = UtilitiesTab })
+UI:AddToggle({ Title = "Infinite Stamina", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_InfStamina = v end })
+UI:AddToggle({ Title = "Fullbright", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_Fullbright = v end })
+UI:AddToggle({ Title = "No Shadows", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_NoShadows = v end })
+UI:AddToggle({ Title = "No Fog", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_NoFog = v end })
+UI:AddToggle({ Title = "No Blur", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_NoBlur = v end })
+UI:AddToggle({ Title = "No Bloom / Effects", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_NoBloom = v end })
+UI:AddSlider({ Title = "Brightness", Description = "", MinValue = 0, MaxValue = 10, Default = 2, DecimalAmount = 1, Tab = UtilitiesTab, Callback = function(v) Settings.Util_Brightness = v end })
+UI:AddSlider({ Title = "Clock Time", Description = "", MinValue = 0, MaxValue = 24, Default = 14, DecimalAmount = 1, Tab = UtilitiesTab, Callback = function(v) Settings.Util_ClockTime = v end })
+
+UI:AddSection({ Name = "Camera", Tab = UtilitiesTab })
+UI:AddToggle({ Title = "Unlock Zoom", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_ZoomUnlock = v end })
+UI:AddToggle({ Title = "Custom FOV", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Util_CustomFOV = v end })
+UI:AddSlider({ Title = "FOV", Description = "", MinValue = 30, MaxValue = 120, Default = 70, Tab = UtilitiesTab, Callback = function(v) Settings.Util_FOV = v end })
+
+UI:AddSection({ Name = "Loot Tools", Tab = UtilitiesTab })
+UI:AddSlider({ Title = "Pickup Hold Multiplier", Description = "", MinValue = 0.1, MaxValue = 3, Default = 1, DecimalAmount = 2, Tab = UtilitiesTab, Callback = function(v) Settings.Hold_Mult = v end })
+UI:AddToggle({ Title = "Instant Pickup Hold", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Hold_Instant = v end })
+UI:AddButton({ Title = "Apply Pickup Hold", Description = "", Tab = UtilitiesTab, Callback = function()
+    if Features.ApplyPickupHold then Features.ApplyPickupHold() end
+end })
+UI:AddToggle({ Title = "Pickup Aura", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.PickupAura_Enabled = v end })
+UI:AddSlider({ Title = "Aura Range", Description = "", MinValue = 10, MaxValue = 500, Default = 50, Tab = UtilitiesTab, Callback = function(v) Settings.PickupAura_Range = v end })
+UI:AddSlider({ Title = "Aura Delay", Description = "seconds", MinValue = 0.05, MaxValue = 1, Default = 0.12, DecimalAmount = 2, Tab = UtilitiesTab, Callback = function(v) Settings.PickupAura_Delay = v end })
+UI:AddToggle({ Title = "Aura Rare Only", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.PickupAura_RareOnly = v end })
+UI:AddToggle({ Title = "Loot Through Walls", Description = "", Default = false, Tab = UtilitiesTab, Callback = function(v) Settings.Loot_ThroughWall = v end })
+UI:AddSlider({ Title = "Manual Pickup Range", Description = "", MinValue = 8, MaxValue = 200, Default = 30, Tab = UtilitiesTab, Callback = function(v) Settings.Loot_ThroughWallRange = v end })
+
+UI:AddSection({ Name = "Menu", Tab = SettingsTab })
+UI:AddButton({ Title = "Unload", Description = "Disconnect ESP and hooks", Tab = SettingsTab, Callback = function()
+    if onUnload then pcall(onUnload) end
+end })
+
+
+local Features = {}
+
+local function T(name, default)
+    if Settings[name] == nil then return default end
+    return Settings[name] and true or false
+end
+
+local function S(name, default)
+    local v = Settings[name]
+    if type(v) == "number" then return v end
+    return default
+end
+
+local COLOR_DEFAULTS = {
+    Loot_CommonColor = Color3.fromRGB(156, 162, 170),
+    Loot_UncommonColor = Color3.fromRGB(84, 184, 104),
+    Loot_RareColor = Color3.fromRGB(152, 98, 216),
+    Loot_MythicColor = Color3.fromRGB(208, 62, 58),
+    Loot_LegendaryColor = Color3.fromRGB(228, 184, 62),
+    Loot_SecretColor = Color3.fromRGB(14, 14, 16),
+    Loot_BoundlessColor = Color3.fromRGB(88, 255, 160),
+    PESP_BotColor = Color3.fromRGB(255, 60, 60),
+    PESP_BoxColor = Color3.fromRGB(255, 255, 255),
+    PESP_NameColor = Color3.fromRGB(255, 255, 255),
+    PESP_DistColor = Color3.fromRGB(200, 200, 200),
+    PESP_HL_C1 = Color3.fromRGB(0, 255, 140),
+    PESP_HL_C2 = Color3.fromRGB(0, 180, 255),
+    PESP_HL_C3 = Color3.fromRGB(255, 60, 180),
+}
+
+local function C(name, default)
+    local v = Settings[name]
+    if typeof(v) == "Color3" then return v end
+    if default ~= nil then return default end
+    return COLOR_DEFAULTS[name] or Color3.new(1, 1, 1)
+end
+
+local GAME = {
+    Rarities = {
+        { name = "Common", chance = 65, colour = Color3.fromRGB(156, 162, 170) },
+        { name = "Uncommon", chance = 20, colour = Color3.fromRGB(84, 184, 104) },
+        { name = "Rare", chance = 9, colour = Color3.fromRGB(152, 98, 216) },
+        { name = "Mythic", chance = 5, colour = Color3.fromRGB(208, 62, 58) },
+        { name = "Legendary", chance = 1, colour = Color3.fromRGB(228, 184, 62) },
+        { name = "Secret", chance = 0, colour = Color3.fromRGB(14, 14, 16) },
+        { name = "Boundless", chance = 0, colour = Color3.fromRGB(88, 255, 160) },
+    },
+    SecretChance = 0.0002,
+    BoundlessChance = 1e-6,
+    PickupHoldMin = 2,
+    PickupHoldMax = 7,
+    CarryCapacity = 15,
+}
+
+GAME.RarityColour = {}
+GAME.RarityChance = {}
+for _, v in ipairs(GAME.Rarities) do
+    GAME.RarityColour[v.name] = v.colour
+    GAME.RarityChance[v.name] = v.chance
+end
+GAME.RarityChance.Secret = GAME.SecretChance * 100
+GAME.RarityChance.Boundless = GAME.BoundlessChance * 100
+
+local ITEM_DB = {
+    Phone = { displayName = "Phone", weight = 0.5, prices = { Common = {90,110}, Uncommon = {140,150}, Rare = {170,190}, Mythic = {250,280}, Legendary = {900,1100} } },
+    Monitor = { displayName = "All-in-One PC", weight = 8, prices = { Common = {100,110}, Uncommon = {120,130}, Rare = {180,250}, Mythic = {300,320}, Legendary = {1000,1150} } },
+    Bag = { displayName = "Leather Bag", weight = 1.2, prices = { Common = {45,60}, Uncommon = {70,85}, Rare = {100,125}, Mythic = {180,210}, Legendary = {900,1050} } },
+    Laptop = { displayName = "Laptop", weight = 2, prices = { Common = {130,160}, Uncommon = {170,200}, Rare = {220,260}, Mythic = {300,340}, Legendary = {1000,1150} } },
+    Camera = { displayName = "Camera", weight = 0.9, prices = { Common = {110,140}, Uncommon = {150,175}, Rare = {195,230}, Mythic = {280,320}, Legendary = {1000,1150} } },
+    Watch = { displayName = "Wristwatch", weight = 0.1, prices = { Common = {40,60}, Uncommon = {80,100}, Rare = {130,160}, Mythic = {220,260}, Legendary = {1000,1200} } },
+    Console = { displayName = "Game Console", weight = 3.5, prices = { Common = {100,130}, Uncommon = {140,165}, Rare = {180,215}, Mythic = {260,300}, Legendary = {950,1100} } },
+    HardDrive = { displayName = "Encrypted Hard Drive", weight = 0.2, prices = { Common = {130,160}, Uncommon = {170,200}, Rare = {220,260}, Mythic = {300,340}, Legendary = {1000,1150} } },
+    GraphicsCard = { displayName = "Graphics Card", weight = 1, spawnWeight = 0.12, prices = { Common = {190,240}, Uncommon = {250,290}, Rare = {300,350}, Mythic = {380,430}, Legendary = {1000,1150} } },
+    Dossier = { displayName = "Sealed Dossier", weight = 0.5, fixedRarity = "Legendary", spawnWeight = 0.03, prices = { Legendary = {800,900} } },
+    CryptoWallet = { displayName = "Crypto Hardware Wallet", weight = 0.1, fixedRarity = "Legendary", spawnWeight = 0.03, prices = { Legendary = {950,1050} } },
+    GoldBar = { displayName = "Gold Bar", weight = 8, fixedRarity = "Secret", spawnWeight = 0, prices = { Secret = {10000,10000} } },
+    PlutoniumCore = { displayName = "Plutonium Core", weight = 6.2, fixedRarity = "Boundless", spawnWeight = 0, prices = { Boundless = {150000,150000} } },
+    Screwdriver = { displayName = "Screwdriver", weight = 0.3, tool = true },
+    BarricadeKit = { displayName = "Barricade Kit", weight = 1.2, tool = true, shopOnly = true },
+}
+
+local RARITY_FLAGS = {
+    Common = "Loot_Common",
+    Uncommon = "Loot_Uncommon",
+    Rare = "Loot_Rare",
+    Mythic = "Loot_Mythic",
+    Legendary = "Loot_Legendary",
+    Secret = "Loot_Secret",
+    Boundless = "Loot_Boundless",
+}
+local RARITY_COLOR_FLAGS = {
+    Common = "Loot_CommonColor",
+    Uncommon = "Loot_UncommonColor",
+    Rare = "Loot_RareColor",
+    Mythic = "Loot_MythicColor",
+    Legendary = "Loot_LegendaryColor",
+    Secret = "Loot_SecretColor",
+    Boundless = "Loot_BoundlessColor",
+}
+
+local function normalizeRarity(raw)
+    if raw == nil then return nil end
+    local s = string.lower(tostring(raw)):gsub("%s+", "")
+    if s == "" then return nil end
+    if s:find("boundless", 1, true) or s == "7" then return "Boundless" end
+    if s:find("secret", 1, true) or s == "sec" or s == "6" then return "Secret" end
+    if s:find("legend", 1, true) or s == "leg" or s == "5" then return "Legendary" end
+    if s:find("myth", 1, true) or s == "4" then return "Mythic" end
+    if s:find("rare", 1, true) or s == "3" then return "Rare" end
+    if s:find("uncommon", 1, true) or s:find("incomum", 1, true) or s == "2" then return "Uncommon" end
+    if s:find("common", 1, true) or s:find("comum", 1, true) or s == "1" or s == "0" then return "Common" end
+    if s:find("epic", 1, true) then return "Rare" end
+    return nil
+end
+
+local function resolveItemKey(inst)
+    if not inst then return nil end
+    local keys = { "ItemKey", "ItemId", "Item", "Key", "Id", "LootKey", "itemKey" }
+    for _, k in ipairs(keys) do
+        local ok, val = pcall(function() return inst:GetAttribute(k) end)
+        if ok and type(val) == "string" and ITEM_DB[val] then
+            return val
+        end
+    end
+    if ITEM_DB[inst.Name] then return inst.Name end
+    local lower = string.lower(inst.Name)
+    for k, data in pairs(ITEM_DB) do
+        if string.lower(k) == lower then return k end
+        if data.displayName and string.lower(data.displayName) == lower then return k end
+    end
+    return nil
+end
+
+local function getItemData(inst)
+    local key = resolveItemKey(inst)
+    if key then return key, ITEM_DB[key] end
+    return nil, nil
+end
+
+local function readRarity(inst)
+    local key, data = getItemData(inst)
+    if data and data.fixedRarity then
+        return data.fixedRarity
+    end
+    local attrKeys = { "Rarity", "rarity", "Tier", "tier", "Quality", "quality" }
+    for _, k in ipairs(attrKeys) do
+        local ok, val = pcall(function() return inst:GetAttribute(k) end)
+        if ok and val ~= nil then
+            local n = normalizeRarity(val)
+            if n then return n end
+        end
+    end
+    for _, child in ipairs(inst:GetChildren()) do
+        local n = string.lower(child.Name)
+        if n == "rarity" or n == "tier" then
+            if child:IsA("StringValue") or child:IsA("NumberValue") or child:IsA("IntValue") then
+                local r = normalizeRarity(child.Value)
+                if r then return r end
+            end
+        end
+    end
+    local fromName = normalizeRarity(inst.Name)
+    if fromName then return fromName end
+    return "Common"
+end
+
+local function readValue(inst)
+    if not inst then return nil end
+    local keys = { "Value", "value", "Price", "price", "Cash", "cash", "Worth", "worth", "SellPrice", "sellprice" }
+    for _, key in ipairs(keys) do
+        local ok, val = pcall(function() return inst:GetAttribute(key) end)
+        if ok and val ~= nil then
+            local n = tonumber(val)
+            if n then return n end
+            if type(val) == "string" then
+                local parsed = tonumber((val:gsub("[^%d%.%-]", "")))
+                if parsed then return parsed end
+            end
+        end
+    end
+    for _, child in ipairs(inst:GetDescendants()) do
+        local n = string.lower(child.Name)
+        if n == "value" or n == "price" or n == "cash" or n == "worth" or n == "sellprice" then
+            if child:IsA("NumberValue") or child:IsA("IntValue") then
+                return child.Value
+            end
+            if child:IsA("StringValue") then
+                local parsed = tonumber((tostring(child.Value):gsub("[^%d%.%-]", "")))
+                if parsed then return parsed end
+            end
+        end
+    end
+    local key, data = getItemData(inst)
+    if data and data.prices then
+        local rarity = readRarity(inst)
+        local range = data.prices[rarity]
+        if range then
+            return math.floor((range[1] + range[2]) * 0.5 + 0.5)
+        end
+    end
+    return nil
+end
+
+local function formatValue(v)
+    if v == nil then return nil end
+    local n = tonumber(v) or 0
+    if n >= 1000000 then return string.format("$%.2fM", n / 1000000) end
+    if n >= 1000 then return string.format("$%.1fK", n / 1000) end
+    return string.format("$%d", math.floor(n))
+end
+
+local function formatChance(rarity)
+    if rarity == "Secret" then
+        return string.format("drop ~%.4f%%", (GAME.SecretChance or 0.0002) * 100)
+    end
+    if rarity == "Boundless" then
+        return string.format("drop ~%.6f%%", (GAME.BoundlessChance or 1e-6) * 100)
+    end
+    local c = GAME.RarityChance[rarity]
+    if c then return string.format("roll %g%%", c) end
+    return nil
+end
+
+local function calcPickupHold(weight)
+    weight = tonumber(weight) or 1
+    local minW, maxW = 0.1, 14
+    local t = (weight - minW) / math.max(maxW - minW, 0.001)
+    t = math.clamp(math.sqrt(math.clamp(t, 0, 1)), 0, 1)
+    local hold = GAME.PickupHoldMin + (GAME.PickupHoldMax - GAME.PickupHoldMin) * t
+    local mult = S("Hold_Mult", 1)
+    if T("Hold_Instant", false) then
+        return 0.05
+    end
+    return hold * mult
+end
+
+local function getItemName(inst)
+    local key, data = getItemData(inst)
+    if data and data.displayName then return data.displayName end
+    local ok, attr = pcall(function()
+        return inst:GetAttribute("Name") or inst:GetAttribute("ItemName") or inst:GetAttribute("DisplayName")
+    end)
+    if ok and type(attr) == "string" and attr ~= "" then return attr end
+    return inst.Name
+end
+
+local function getItemPosition(inst)
+    if inst:IsA("BasePart") then return inst.Position end
+    if inst:IsA("Model") then
+        if inst.PrimaryPart then return inst.PrimaryPart.Position end
+        local pp = inst:FindFirstChildWhichIsA("BasePart", true)
+        if pp then return pp.Position end
+    end
+    local part = inst:FindFirstChildWhichIsA("BasePart", true)
+    if part then return part.Position end
+    return nil
+end
+
+local function isToolItem(inst)
+    local _, data = getItemData(inst)
+    if data and data.tool then return true end
+    local ok, v = pcall(function() return inst:GetAttribute("tool") or inst:GetAttribute("Tool") end)
+    return ok and v == true
+end
+
+local drawings = {}
+local function destroyDrawing(inst)
+    local d = drawings[inst]
+    if d then
+        pcall(function()
+            if d.text then d.text:Remove() end
+        end)
+        drawings[inst] = nil
+    end
+end
+local function getOrCreate(inst)
+    local d = drawings[inst]
+    if d and d.text then return d end
+    local text = Drawing.new("Text")
+    text.Center = true
+    text.Outline = true
+    text.OutlineColor = Color3.new(0, 0, 0)
+    text.Font = 2
+    text.Size = 14
+    text.Visible = false
+    drawings[inst] = { text = text }
+    return drawings[inst]
+end
+
+local function getLootFolder()
+    return Workspace:FindFirstChild("MyLoot")
+end
+
+
+local _lootCache = setmetatable({}, { __mode = "k" })
+local function cachedLootMeta(inst)
+    local c = _lootCache[inst]
+    if c then return c end
+    c = {
+        rarity = readRarity(inst),
+        value = readValue(inst),
+        name = getItemName(inst),
+        tool = isToolItem(inst),
+        key = select(1, getItemData(inst)),
+    }
+    local data = c.key and ITEM_DB[c.key] or nil
+    c.weight = data and data.weight or 1
+    _lootCache[inst] = c
+    return c
+end
+
+local tracked = {}
+local function refreshTracked()
+    table.clear(tracked)
+    local folder = getLootFolder()
+    if not folder then return end
+    for _, child in ipairs(folder:GetChildren()) do
+        tracked[#tracked + 1] = child
+    end
+end
+
+local folderConnAdded, folderConnRemoved
+local function bindFolder()
+    if folderConnAdded then pcall(function() folderConnAdded:Disconnect() end) folderConnAdded = nil end
+    if folderConnRemoved then pcall(function() folderConnRemoved:Disconnect() end) folderConnRemoved = nil end
+    local folder = getLootFolder()
+    if not folder then return end
+    folderConnAdded = folder.ChildAdded:Connect(function(child)
+        refreshTracked()
+        if T("Hold_Instant", false) then
+            task.defer(function()
+                pcall(Features.ApplyPickupHold)
+            end)
+        end
+    end)
+    folderConnRemoved = folder.ChildRemoved:Connect(function(child)
+        destroyDrawing(child)
+        if _lootCache then _lootCache[child] = nil end
+        refreshTracked()
+    end)
+    refreshTracked()
+end
+bindFolder()
+
+task.spawn(function()
+    while true do
+        if not getLootFolder() then
+            task.wait(1)
+            bindFolder()
+        else
+            task.wait(2)
+            if not folderConnAdded then bindFolder() end
+        end
+    end
+end)
+
+local rescan = 0
+local lootAcc = 0
+local LOOT_HZ = 0.12 -- ~8 fps ESP
+local conn = RunService.Heartbeat:Connect(function(dt)
+    lootAcc = lootAcc + (dt or 0.016)
+    if lootAcc < LOOT_HZ then return end
+    lootAcc = 0
+    Camera = Workspace.CurrentCamera
+    if not Camera then return end
+    rescan = rescan + LOOT_HZ
+    if rescan >= 1.5 then
+        rescan = 0
+        refreshTracked()
+    end
+    if not T("Loot_Enabled", true) then
+        for _, d in pairs(drawings) do
+            if d.text then d.text.Visible = false end
+        end
+        return
+    end
+    local maxDist = S("Loot_MaxDist", 500)
+    local textSize = S("Loot_TextSize", 14)
+    local showDist = T("Loot_ShowDist", true)
+    local showRarity = T("Loot_ShowRarity", true)
+    local showValue = T("Loot_ShowValue", true)
+    local showChance = T("Loot_ShowChance", true)
+    local showHold = T("Loot_ShowHold", true)
+    local hideTools = T("Loot_HideTools", true)
+    local onlySellable = T("Loot_OnlySellable", false)
+    local camPos = Camera.CFrame.Position
+    local alive = {}
+
+    for _, inst in ipairs(tracked) do
+        if inst and inst.Parent then
+            local meta = cachedLootMeta(inst)
+            if hideTools and meta.tool then
+                -- skip
+            else
+                local rarity = meta.rarity
+                local flag = RARITY_FLAGS[rarity]
+                if flag and T(flag, true) then
+                    if onlySellable and meta.tool then
+                        -- skip
+                    else
+                        local pos = getItemPosition(inst)
+                        if pos then
+                            local dist = (camPos - pos).Magnitude
+                            if dist <= maxDist then
+                                local screen, onScreen = Camera:WorldToViewportPoint(pos)
+                                if onScreen and screen.Z > 0 then
+                                    alive[inst] = true
+                                    local d = getOrCreate(inst)
+                                    local name = meta.name
+                                    local lines = { name }
+                                    if showRarity then lines[#lines + 1] = rarity end
+                                    if showValue then
+                                        local fv = formatValue(meta.value)
+                                        if fv then lines[#lines + 1] = fv end
+                                    end
+                                    if showChance then
+                                        local ch = formatChance(rarity)
+                                        if ch then lines[#lines + 1] = ch end
+                                    end
+                                    if showHold then
+                                        local w = meta.weight or 1
+                                        lines[#lines + 1] = string.format("hold %.1fs", calcPickupHold(w))
+                                    end
+                                    if showDist then
+                                        lines[#lines + 1] = string.format("[%dm]", math.floor(dist))
+                                    end
+                                    d.text.Text = table.concat(lines, "\n")
+                                    d.text.Size = textSize
+                                    local colFlag = RARITY_COLOR_FLAGS[rarity]
+                                    d.text.Color = C(colFlag, GAME.RarityColour[rarity] or Color3.new(1, 1, 1))
+                                    if rarity == "Secret" then
+                                        d.text.OutlineColor = Color3.fromRGB(228, 228, 236)
+                                    else
+                                        d.text.OutlineColor = Color3.new(0, 0, 0)
+                                    end
+                                    d.text.Position = Vector2.new(screen.X, screen.Y)
+                                    d.text.Visible = true
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    for inst, d in pairs(drawings) do
+        if not alive[inst] and d.text then d.text.Visible = false end
+        if inst and not inst.Parent then destroyDrawing(inst) end
+    end
+end)
+
+local SKEL_R15 = {
+    { "Head", "UpperTorso" }, { "UpperTorso", "LowerTorso" },
+    { "UpperTorso", "LeftUpperArm" }, { "LeftUpperArm", "LeftLowerArm" }, { "LeftLowerArm", "LeftHand" },
+    { "UpperTorso", "RightUpperArm" }, { "RightUpperArm", "RightLowerArm" }, { "RightLowerArm", "RightHand" },
+    { "LowerTorso", "LeftUpperLeg" }, { "LeftUpperLeg", "LeftLowerLeg" }, { "LeftLowerLeg", "LeftFoot" },
+    { "LowerTorso", "RightUpperLeg" }, { "RightUpperLeg", "RightLowerLeg" }, { "RightLowerLeg", "RightFoot" },
+}
+local SKEL_R6 = {
+    { "Head", "Torso" }, { "Torso", "Left Arm" }, { "Torso", "Right Arm" }, { "Torso", "Left Leg" }, { "Torso", "Right Leg" },
+}
+local skelPool = {}
+for i = 1, 300 do
+    local ok, line = pcall(function() return Drawing.new("Line") end)
+    if ok and line then
+        line.Visible = false
+        line.Thickness = 1.5
+        line.Transparency = 1
+        skelPool[#skelPool + 1] = line
+    end
+end
+local skelIdx = 1
+local function resetSkel()
+    for i = 1, #skelPool do skelPool[i].Visible = false end
+    skelIdx = 1
+end
+local function drawSkelLine(from, to, color, thick)
+    local line = skelPool[skelIdx]
+    skelIdx += 1
+    if not line then return end
+    line.From = from
+    line.To = to
+    line.Color = color
+    line.Thickness = thick
+    line.Visible = true
+end
+local function world2(pos)
+    local v, on = Camera:WorldToViewportPoint(pos)
+    return Vector2.new(v.X, v.Y), on and v.Z > 0
+end
+local function drawSkeletonFor(char, color, thick)
+    local joints = char:FindFirstChild("UpperTorso") and SKEL_R15 or SKEL_R6
+    for _, j in ipairs(joints) do
+        local a = char:FindFirstChild(j[1])
+        local b = char:FindFirstChild(j[2])
+        if a and b then
+            local s1, o1 = world2(a.Position)
+            local s2, o2 = world2(b.Position)
+            if o1 and o2 then drawSkelLine(s1, s2, color, thick) end
+        end
+    end
+end
+local function getBounds(char)
+    local minX, minY, maxX, maxY = math.huge, math.huge, -math.huge, -math.huge
+    local any = false
+    for _, p in ipairs(char:GetChildren()) do
+        if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" and p.Transparency < 0.95 then
+            local cf, size = p.CFrame, p.Size
+            local corners = {
+                cf * Vector3.new(-size.X/2, -size.Y/2, -size.Z/2),
+                cf * Vector3.new( size.X/2, -size.Y/2, -size.Z/2),
+                cf * Vector3.new(-size.X/2,  size.Y/2, -size.Z/2),
+                cf * Vector3.new( size.X/2,  size.Y/2, -size.Z/2),
+                cf * Vector3.new(-size.X/2, -size.Y/2,  size.Z/2),
+                cf * Vector3.new( size.X/2, -size.Y/2,  size.Z/2),
+                cf * Vector3.new(-size.X/2,  size.Y/2,  size.Z/2),
+                cf * Vector3.new( size.X/2,  size.Y/2,  size.Z/2),
+            }
+            for _, c in ipairs(corners) do
+                local s, on = world2(c)
+                if on then
+                    any = true
+                    if s.X < minX then minX = s.X end
+                    if s.Y < minY then minY = s.Y end
+                    if s.X > maxX then maxX = s.X end
+                    if s.Y > maxY then maxY = s.Y end
+                end
+            end
+        end
+    end
+    if not any then return nil end
+    return minX, minY, maxX, maxY
+end
+
+
+
+-- Player / Entity ESP (light + fluid)
+local ENTITY_LIST = {
+    "The Wendell", "The Maternal Wraith", "The Hollow", "The Locust",
+    "The Rictus", "The Tenant", "The Lanky", "KRAMPUS", "Krampus", "The Krampus",
+}
+local ENTITY_SET = {}
+for i = 1, #ENTITY_LIST do
+    ENTITY_SET[ENTITY_LIST[i]] = true
+end
+
+local playerDraw = {} -- [player] = {name, dist, box1..4}
+local botDraw = {}
+
+local function makeDraw()
+    local function t()
+        local x = Drawing.new("Text")
+        x.Center = true
+        x.Outline = true
+        x.OutlineColor = Color3.new(0, 0, 0)
+        x.Size = 13
+        x.Visible = false
+        return x
+    end
+    local function ln()
+        local l = Drawing.new("Line")
+        l.Thickness = 1
+        l.Visible = false
+        return l
+    end
+    return {
+        name = t(),
+        dist = t(),
+        b1 = ln(), b2 = ln(), b3 = ln(), b4 = ln(),
+        hl = nil,
+    }
+end
+
+local function hideDraw(d)
+    if not d then return end
+    d.name.Visible = false
+    d.dist.Visible = false
+    d.b1.Visible = false
+    d.b2.Visible = false
+    d.b3.Visible = false
+    d.b4.Visible = false
+end
+
+local function destroyDraw(d)
+    if not d then return end
+    pcall(function() d.name:Remove() end)
+    pcall(function() d.dist:Remove() end)
+    pcall(function() d.b1:Remove() end)
+    pcall(function() d.b2:Remove() end)
+    pcall(function() d.b3:Remove() end)
+    pcall(function() d.b4:Remove() end)
+    if d.hl then pcall(function() d.hl:Destroy() end) end
+end
+
+local function isTeammate(plr)
+    if not T("PESP_TeamCheck", true) then return false end
+    local lt, pt = LocalPlayer.Team, plr.Team
+    return lt ~= nil and pt ~= nil and lt == pt
+end
+
+local function isKillerPlr(plr, char)
+    local ok, v = pcall(function() return plr:GetAttribute("IsEntity") end)
+    if ok and v == true then return true end
+    if char then
+        if ENTITY_SET[char.Name] then return true end
+        ok, v = pcall(function() return char:GetAttribute("IsEntity") end)
+        if ok and v == true then return true end
+    end
+    return false
+end
+
+local function drawTarget(d, worldPos, headPos, label, color, doBox, doName, doDist, maxDist, textSize, camPos)
+    local dist = (camPos - worldPos).Magnitude
+    if dist > maxDist then
+        hideDraw(d)
+        return false
+    end
+    local sp, on = Camera:WorldToViewportPoint(worldPos)
+    if not on or sp.Z <= 0 then
+        hideDraw(d)
+        return false
+    end
+
+    if doName then
+        d.name.Visible = true
+        d.name.Text = label
+        d.name.Color = color
+        d.name.Size = textSize
+        d.name.Position = Vector2.new(sp.X, sp.Y - textSize - 1)
+    else
+        d.name.Visible = false
+    end
+
+    if doDist then
+        d.dist.Visible = true
+        d.dist.Text = "[" .. math.floor(dist) .. "m]"
+        d.dist.Color = color
+        d.dist.Size = textSize - 1
+        d.dist.Position = Vector2.new(sp.X, sp.Y + 1)
+    else
+        d.dist.Visible = false
+    end
+
+    if doBox and headPos then
+        local top, onT = Camera:WorldToViewportPoint(headPos)
+        local bot, onB = Camera:WorldToViewportPoint(worldPos - Vector3.new(0, 3, 0))
+        if onT and onB and top.Z > 0 and bot.Z > 0 then
+            local h = math.abs(bot.Y - top.Y)
+            local w = h * 0.4
+            local cx = (top.X + bot.X) * 0.5
+            local x1, x2 = cx - w * 0.5, cx + w * 0.5
+            local y1, y2 = math.min(top.Y, bot.Y), math.max(top.Y, bot.Y)
+            d.b1.From = Vector2.new(x1, y1); d.b1.To = Vector2.new(x2, y1); d.b1.Color = color; d.b1.Visible = true
+            d.b2.From = Vector2.new(x2, y1); d.b2.To = Vector2.new(x2, y2); d.b2.Color = color; d.b2.Visible = true
+            d.b3.From = Vector2.new(x2, y2); d.b3.To = Vector2.new(x1, y2); d.b3.Color = color; d.b3.Visible = true
+            d.b4.From = Vector2.new(x1, y2); d.b4.To = Vector2.new(x1, y1); d.b4.Color = color; d.b4.Visible = true
+        else
+            d.b1.Visible = false; d.b2.Visible = false; d.b3.Visible = false; d.b4.Visible = false
+        end
+    else
+        d.b1.Visible = false; d.b2.Visible = false; d.b3.Visible = false; d.b4.Visible = false
+    end
+    return true
+end
+
+local function setHL(model, on, color)
+    if not model then return end
+    if not on then
+        local h = model:FindFirstChild("FH_ESP_Highlight")
+        if h then h.Enabled = false end
+        return
+    end
+    local h = model:FindFirstChild("FH_ESP_Highlight")
+    if not h then
+        h = Instance.new("Highlight")
+        h.Name = "FH_ESP_Highlight"
+        h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+        h.FillTransparency = 0.55
+        h.OutlineTransparency = 0.15
+        h.Parent = model
+    end
+    h.FillColor = color
+    h.OutlineColor = color
+    h.Enabled = true
+end
+
+-- entity cache
+local entityModels = {}
+local lastEntScan = 0
+local function scanEntities()
+    table.clear(entityModels)
+    local ws = Workspace:GetChildren()
+    for i = 1, #ws do
+        local ch = ws[i]
+        if ch:IsA("Model") and ENTITY_SET[ch.Name] then
+            entityModels[#entityModels + 1] = ch
+        end
+    end
+end
+
+local pespConn
+pespConn = RunService.RenderStepped:Connect(function()
+    Camera = Workspace.CurrentCamera
+    if not Camera then return end
+
+    local enabled = T("PESP_Enabled", true)
+    local doBots = T("PESP_Bots", true)
+    if not enabled and not doBots then
+        for _, d in pairs(playerDraw) do hideDraw(d) end
+        for _, d in pairs(botDraw) do hideDraw(d) end
+        return
+    end
+
+    local maxDist = S("PESP_MaxDist", 2000)
+    local textSize = S("PESP_TextSize", 13)
+    local doBox = T("PESP_Box", true)
+    local doName = T("PESP_Name", true)
+    local doDist = T("PESP_Distance", true)
+    local doHL = T("PESP_Highlight", true)
+    local showRole = T("PESP_ShowRole", true)
+    local colN = C("PESP_NameColor", Color3.fromRGB(255, 255, 255))
+    local colE = C("PESP_BotColor", Color3.fromRGB(255, 60, 60))
+    local camPos = Camera.CFrame.Position
+
+    if enabled then
+        local players = Players:GetPlayers()
+        local seen = {}
+        for i = 1, #players do
+            local plr = players[i]
+            if plr ~= LocalPlayer and not isTeammate(plr) then
+                local char = plr.Character
+                if char then
+                    local hum = char:FindFirstChildOfClass("Humanoid")
+                    local hrp = char:FindFirstChild("HumanoidRootPart")
+                    if hum and hrp and hum.Health > 0 then
+                        seen[plr] = true
+                        local d = playerDraw[plr]
+                        if not d then
+                            d = makeDraw()
+                            playerDraw[plr] = d
+                        end
+                        local killer = isKillerPlr(plr, char)
+                        local col = killer and colE or colN
+                        local label = plr.Name
+                        if showRole then
+                            label = (killer and "[K] " or "[S] ") .. plr.Name
+                        end
+                        local head = char:FindFirstChild("Head")
+                        local ok = drawTarget(d, hrp.Position, head and head.Position or nil, label, col, doBox, doName, doDist, maxDist, textSize, camPos)
+                        if doHL and ok then
+                            setHL(char, true, col)
+                        elseif doHL then
+                            setHL(char, false)
+                        end
+                    end
+                end
+            end
+        end
+        for plr, d in pairs(playerDraw) do
+            if not seen[plr] then
+                hideDraw(d)
+                if plr.Character then setHL(plr.Character, false) end
+            end
+        end
+    else
+        for _, d in pairs(playerDraw) do hideDraw(d) end
+    end
+
+    if doBots then
+        local now = os.clock()
+        if now - lastEntScan > 1 then
+            lastEntScan = now
+            scanEntities()
+        end
+        local seenB = {}
+        for i = 1, #entityModels do
+            local model = entityModels[i]
+            if model.Parent then
+                local hrp = model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart
+                local hum = model:FindFirstChildOfClass("Humanoid")
+                if hrp and (not hum or hum.Health > 0) then
+                    seenB[model] = true
+                    local d = botDraw[model]
+                    if not d then
+                        d = makeDraw()
+                        botDraw[model] = d
+                    end
+                    local head = model:FindFirstChild("Head")
+                    local ok = drawTarget(d, hrp.Position, head and head.Position or nil, "[K] " .. model.Name, colE, doBox, doName, doDist, maxDist, textSize, camPos)
+                    if doHL and ok then setHL(model, true, colE) end
+                end
+            end
+        end
+        for model, d in pairs(botDraw) do
+            if not seenB[model] then
+                hideDraw(d)
+                setHL(model, false)
+                if not model.Parent then
+                    destroyDraw(d)
+                    botDraw[model] = nil
+                end
+            end
+        end
+    else
+        for model, d in pairs(botDraw) do
+            hideDraw(d)
+            setHL(model, false)
+        end
+    end
+end)
+
+Features._botDraw = botDraw
+
+
+Players.PlayerRemoving:Connect(function(plr)
+    local d = playerDraw[plr]
+    if d then
+        destroyDraw(d)
+        playerDraw[plr] = nil
+    end
+end)
+
+local _lootMod = nil
+local _lootModSearched = false
+local _origPickupHold = nil
+local _promptConn = nil
+
+local function isLootConfigTable(t)
+    if type(t) ~= "table" then return false end
+    local items = rawget(t, "Items")
+    if type(items) ~= "table" then return false end
+    if not (rawget(items, "GoldBar") or rawget(items, "Phone") or rawget(items, "PlutoniumCore")) then
+        return false
+    end
+    return rawget(t, "SecretChance") ~= nil or rawget(t, "pickupHold") ~= nil or rawget(t, "Rarities") ~= nil or rawget(t, "UpgradeByKey") ~= nil
+end
+
+function Features.FindLootModule(force)
+    if _lootMod then
+        return _lootMod
+    end
+    if _lootModSearched and not force then
+        return nil
+    end
+    _lootModSearched = true
+
+    pcall(function()
+        local mod = ReplicatedStorage:FindFirstChild("GameConfig")
+        if mod and mod:IsA("ModuleScript") then
+            local ok, res = pcall(require, mod)
+            if ok and isLootConfigTable(res) then
+                _lootMod = res
+            end
+        end
+    end)
+
+    if not _lootMod and type(getgc) == "function" then
+        pcall(function()
+            for _, v in ipairs(getgc(true)) do
+                if isLootConfigTable(v) then
+                    _lootMod = v
+                    break
+                end
+            end
+        end)
+    end
+
+    return _lootMod
+end
+
+local function findSprintModule()
+    if Features._sprintMod then
+        return Features._sprintMod
+    end
+    if type(getgc) ~= "function" then
+        return nil
+    end
+    pcall(function()
+        for _, v in ipairs(getgc(true)) do
+            if type(v) == "table" then
+                local upd = rawget(v, "update")
+                local get = rawget(v, "get")
+                local spend = rawget(v, "spend")
+                local reset = rawget(v, "reset")
+                if type(upd) == "function" and type(get) == "function" and type(spend) == "function" and type(reset) == "function" then
+                    local ok, info = pcall(get, v)
+                    if ok and type(info) == "table" and info.stamina ~= nil and info.staminaMax ~= nil and info.exhausted ~= nil then
+                        Features._sprintMod = v
+                        break
+                    end
+                    ok, info = pcall(get)
+                    if ok and type(info) == "table" and info.stamina ~= nil and info.staminaMax ~= nil then
+                        Features._sprintMod = v
+                        break
+                    end
+                end
+            end
+        end
+    end)
+    return Features._sprintMod
+end
+
+function Features.ApplyPickupHold()
+    local mult = S("Hold_Mult", 1)
+    local instant = T("Hold_Instant", false)
+    local key = tostring(instant) .. ":" .. tostring(mult)
+    local mod = Features.FindLootModule(false)
+    if not mod then
+        mod = Features.FindLootModule(true)
+    end
+
+    if mod then
+        if not _origPickupHold and type(mod.pickupHold) == "function" then
+            _origPickupHold = mod.pickupHold
+        end
+        if instant then
+            mod.PickupHoldMin = 0
+            mod.PickupHoldMax = 0
+            mod.pickupHold = function()
+                return 0
+            end
+        else
+            mod.PickupHoldMin = 2 * mult
+            mod.PickupHoldMax = 7 * mult
+            if _origPickupHold then
+                mod.pickupHold = function(_, itemKey)
+                    local ok, t = pcall(_origPickupHold, mod, itemKey)
+                    if not ok or type(t) ~= "number" then
+                        ok, t = pcall(_origPickupHold, itemKey)
+                    end
+                    if type(t) == "number" then
+                        return t * mult
+                    end
+                    return (GAME.PickupHoldMin or 2) * mult
+                end
+            end
+        end
+        GAME.PickupHoldMin = mod.PickupHoldMin or GAME.PickupHoldMin
+        GAME.PickupHoldMax = mod.PickupHoldMax or GAME.PickupHoldMax
+    else
+        if instant then
+            GAME.PickupHoldMin = 0
+            GAME.PickupHoldMax = 0
+        else
+            GAME.PickupHoldMin = 2 * mult
+            GAME.PickupHoldMax = 7 * mult
+        end
+    end
+
+    -- prompts: one-shot + descendant hook (no per-frame scan)
+    local function applyPrompt(p)
+        if not p or not p:IsA("ProximityPrompt") then return end
+        if instant then
+            p.HoldDuration = 0
+        else
+            if p:GetAttribute("FH_BaseHold") == nil then
+                p:SetAttribute("FH_BaseHold", p.HoldDuration)
+            end
+            local base = p:GetAttribute("FH_BaseHold") or 1
+            p.HoldDuration = math.max(0, base * mult)
+        end
+    end
+
+    local folder = getLootFolder()
+    if folder then
+        for _, d in ipairs(folder:GetDescendants()) do
+            if d:IsA("ProximityPrompt") then
+                pcall(applyPrompt, d)
+            end
+        end
+    end
+
+    if not _promptHooked then
+        _promptHooked = true
+        Workspace.DescendantAdded:Connect(function(d)
+            if d:IsA("ProximityPrompt") and T("Hold_Instant", false) then
+                task.defer(function()
+                    pcall(applyPrompt, d)
+                end)
+            end
+        end)
+    end
+
+    _holdAppliedKey = key
+    return mod ~= nil
+end
+
+local _auraAcc = 0
+local RARE_AURA = {
+    Rare = true,
+    Mythic = true,
+    Legendary = true,
+    Secret = true,
+    Boundless = true,
+}
+
+local function firePrompt(prompt)
+    if not prompt or not prompt:IsA("ProximityPrompt") then return false end
+    pcall(function()
+        prompt.RequiresLineOfSight = false
+        prompt.HoldDuration = 0
+        prompt.Enabled = true
+        if T("PickupAura_Enabled", false) then
+            prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, S("PickupAura_Range", 50))
+        elseif T("Loot_ThroughWall", false) then
+            prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, S("Loot_ThroughWallRange", 30))
+        end
+    end)
+    if type(fireproximityprompt) == "function" then
+        local ok = pcall(fireproximityprompt, prompt)
+        if ok then return true end
+        ok = pcall(fireproximityprompt, prompt, 1)
+        return ok
+    end
+    return false
+end
+
+function Features.PickupAuraTick(dt)
+    if not T("PickupAura_Enabled", false) then
+        return
+    end
+    _auraAcc = (_auraAcc or 0) + (dt or 0.03)
+    local delay = S("PickupAura_Delay", 0.12)
+    if _auraAcc < math.max(delay, 0.15) then
+        return
+    end
+    _auraAcc = 0
+
+    local char = LocalPlayer.Character
+    local root = char and (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart)
+    if not root then return end
+
+    local range = S("PickupAura_Range", 50)
+    local rareOnly = T("PickupAura_RareOnly", false)
+    local folder = Workspace:FindFirstChild("MyLoot")
+    if not folder then return end
+
+    local origin = root.Position
+    for _, inst in ipairs(folder:GetChildren()) do
+        local pos = getItemPosition(inst)
+        if not pos then
+            -- still try prompts even without known part pos
+            pos = origin
+        end
+        local dist = (pos - origin).Magnitude
+        if dist <= range then
+            local allow = true
+            if rareOnly then
+                local r = readRarity(inst)
+                allow = RARE_AURA[r] == true
+            end
+            if allow then
+                for _, d in ipairs(inst:GetDescendants()) do
+                    if d:IsA("ProximityPrompt") then
+                        pcall(function()
+                            d.RequiresLineOfSight = false
+                            d.MaxActivationDistance = math.max(d.MaxActivationDistance, range)
+                            d.HoldDuration = 0
+                            d.Enabled = true
+                        end)
+                        firePrompt(d)
+                        -- some executors need multiple fires for far prompts
+                        if type(fireproximityprompt) == "function" then
+                            pcall(fireproximityprompt, d, 1)
+                            pcall(fireproximityprompt, d)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+local _ltwAcc = 0
+local _ltwPromptHook = false
+
+local function patchLootPrompt(prompt, range)
+    if not prompt or not prompt:IsA("ProximityPrompt") then return end
+    pcall(function()
+        if prompt:GetAttribute("FH_BaseLOS") == nil then
+            prompt:SetAttribute("FH_BaseLOS", prompt.RequiresLineOfSight and 1 or 0)
+            prompt:SetAttribute("FH_BaseDist", prompt.MaxActivationDistance)
+        end
+        prompt.RequiresLineOfSight = false
+        prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, range)
+        prompt.Enabled = true
+    end)
+end
+
+function Features.LootThroughWallTick(dt)
+    if not T("Loot_ThroughWall", false) then
+        return
+    end
+    _ltwAcc = (_ltwAcc or 0) + (dt or 0.03)
+    if _ltwAcc < 1.0 then
+        return
+    end
+    _ltwAcc = 0
+
+    -- only unlock manual pickup through walls (no auto grab)
+    local range = S("Loot_ThroughWallRange", 30)
+    local folder = Workspace:FindFirstChild("MyLoot")
+    if not folder then return end
+
+    for _, inst in ipairs(folder:GetChildren()) do
+        for _, d in ipairs(inst:GetDescendants()) do
+            if d:IsA("ProximityPrompt") then
+                patchLootPrompt(d, range)
+            end
+        end
+    end
+
+    if not _ltwPromptHook then
+        _ltwPromptHook = true
+        folder.DescendantAdded:Connect(function(d)
+            if d:IsA("ProximityPrompt") and T("Loot_ThroughWall", false) then
+                task.defer(function()
+                    patchLootPrompt(d, S("Loot_ThroughWallRange", 30))
+                end)
+            end
+        end)
+    end
+end
+
+function Features.ApplyInfStamina()
+    local on = T("Util_InfStamina", false)
+
+    -- game client checks this every stamina update
+    pcall(function()
+        if on then
+            LocalPlayer:SetAttribute("AdminInfStamina", true)
+        else
+            if LocalPlayer:GetAttribute("AdminInfStamina") == true then
+                LocalPlayer:SetAttribute("AdminInfStamina", nil)
+            end
+        end
+    end)
+
+    if not on then
+        return false
+    end
+
+    -- long energy window also refills in baseUpdate
+    pcall(function()
+        local clockNow = os.time() + 3600
+        local sc = ReplicatedStorage:FindFirstChild("ServerClock")
+        if sc and sc:IsA("ModuleScript") then
+            local ok, mod = pcall(require, sc)
+            if ok and type(mod) == "table" and type(mod.now) == "function" then
+                local n = mod.now()
+                if type(n) == "number" then
+                    clockNow = n + 3600
+                end
+            end
+        end
+        LocalPlayer:SetAttribute("EnergyUntil", clockNow)
+    end)
+
+    local sprint = findSprintModule()
+    if sprint then
+        pcall(function()
+            if not Features._spendHooked and type(sprint.spend) == "function" then
+                Features._origSpend = sprint.spend
+                sprint.spend = function()
+                    return
+                end
+                Features._spendHooked = true
+            end
+            if type(sprint.get) == "function" then
+                local ok, info = pcall(sprint.get, sprint)
+                if not ok then ok, info = pcall(sprint.get) end
+                if ok and type(info) == "table" and type(info.staminaMax) == "number" then
+                    -- cannot set upvalues; AdminInfStamina handles fill each frame in their update
+                end
+            end
+            if type(sprint.reset) == "function" then
+                -- optional full reset once
+                if not Features._stamResetOnce then
+                    Features._stamResetOnce = true
+                    pcall(sprint.reset, sprint)
+                    pcall(sprint.reset)
+                end
+            end
+        end)
+    end
+
+    return true
+end
+
+
+local _remoteLog = {}
+local _lastRemote = nil
+local _namecallHooked = false
+local _oldNamecall = nil
+
+local LOOT_KEYWORDS = {
+    "loot", "item", "pick", "pickup", "grab", "drop", "rarity", "inventory",
+    "bag", "extract", "sell", "spawn", "reward", "crate", "hold", "carry",
+    "gold", "plutonium", "secret", "boundless",
+}
+
+local function nameLooksLoot(s)
+    s = string.lower(tostring(s or ""))
+    for _, k in ipairs(LOOT_KEYWORDS) do
+        if s:find(k, 1, true) then return true end
+    end
+    return false
+end
+
+local function safeTostring(v)
+    local t = typeof(v)
+    if t == "Instance" then
+        return v:GetFullName()
+    end
+    if t == "string" or t == "number" or t == "boolean" then
+        return tostring(v)
+    end
+    if t == "table" then
+        local parts = {}
+        local n = 0
+        for k, val in pairs(v) do
+            n = n + 1
+            if n > 8 then
+                parts[#parts + 1] = "..."
+                break
+            end
+            parts[#parts + 1] = tostring(k) .. "=" .. safeTostring(val)
+        end
+        return "{" .. table.concat(parts, ", ") .. "}"
+    end
+    return t
+end
+
+function Features.ScanRemotes()
+    return nil
+end
+
+function Features.DumpLastRemote()
+    return nil
+end
+
+local function maybeRewritePickupArgs(args)
+    if not false then
+        return args
+    end
+    -- common patterns: hold time number, boolean finished, item ref
+    for i, a in ipairs(args) do
+        if type(a) == "number" and a > 0.05 and a < 15 then
+            args[i] = 0
+        end
+    end
+    return args
+end
+
+function Features.HookLootRemotes()
+    return nil
+end
+
+local _lightingBackup = nil
+local function backupLighting()
+    if _lightingBackup then return end
+    _lightingBackup = {
+        Brightness = Lighting.Brightness,
+        ClockTime = Lighting.ClockTime,
+        FogEnd = Lighting.FogEnd,
+        FogStart = Lighting.FogStart,
+        GlobalShadows = Lighting.GlobalShadows,
+        OutdoorAmbient = Lighting.OutdoorAmbient,
+        Ambient = Lighting.Ambient,
+    }
+end
+local function restoreLighting()
+    if not _lightingBackup then return end
+    pcall(function()
+        Lighting.Brightness = _lightingBackup.Brightness
+        Lighting.ClockTime = _lightingBackup.ClockTime
+        Lighting.FogEnd = _lightingBackup.FogEnd
+        Lighting.FogStart = _lightingBackup.FogStart
+        Lighting.GlobalShadows = _lightingBackup.GlobalShadows
+        Lighting.OutdoorAmbient = _lightingBackup.OutdoorAmbient
+        Lighting.Ambient = _lightingBackup.Ambient
+    end)
+end
+local function applyWorldUtils()
+    backupLighting()
+    if T("Util_Fullbright", false) then
+        Lighting.Brightness = S("Util_Brightness", 2)
+        Lighting.ClockTime = S("Util_ClockTime", 14)
+        Lighting.Ambient = Color3.fromRGB(200, 200, 200)
+        Lighting.OutdoorAmbient = Color3.fromRGB(200, 200, 200)
+        Lighting.FogEnd = 100000
+    end
+    if T("Util_NoShadows", false) then
+        Lighting.GlobalShadows = false
+    end
+    if T("Util_NoFog", false) then
+        Lighting.FogEnd = 100000
+        Lighting.FogStart = 0
+    end
+    for _, fx in ipairs(Lighting:GetChildren()) do
+        if fx:IsA("BlurEffect") and T("Util_NoBlur", false) then
+            fx.Enabled = false
+            fx.Size = 0
+        end
+        if T("Util_NoBloom", false) then
+            if fx:IsA("BloomEffect") or fx:IsA("ColorCorrectionEffect") or fx:IsA("SunRaysEffect") or fx:IsA("DepthOfFieldEffect") then
+                fx.Enabled = false
+            end
+        end
+    end
+end
+
+
+local utilAcc = 0
+local utilConn = RunService.Heartbeat:Connect(function(dt)
+    utilAcc = utilAcc + (dt or 0.016)
+    local doWorld = utilAcc >= 0.5
+    if doWorld then utilAcc = 0 end
+    if doWorld and (T("Util_Fullbright", false) or T("Util_NoShadows", false) or T("Util_NoFog", false)
+        or T("Util_NoBlur", false) or T("Util_NoBloom", false)) then
+        pcall(applyWorldUtils)
+    end
+    if T("Util_CustomFOV", false) and Camera then
+        Camera.FieldOfView = S("Util_FOV", 70)
+    end
+    if T("Util_ZoomUnlock", false) then
+        pcall(function()
+            LocalPlayer.CameraMaxZoomDistance = 400
+            LocalPlayer.CameraMinZoomDistance = 0.5
+        end)
+    end
+    if T("Util_InfStamina", false) then
+        Features._stamAcc = (Features._stamAcc or 0) + (dt or 0.016)
+        if Features._stamAcc >= 0.25 then
+            Features._stamAcc = 0
+            pcall(Features.ApplyInfStamina)
+        end
+    end
+    if T("PickupAura_Enabled", false) then
+        pcall(Features.PickupAuraTick, dt)
+    end
+    if T("Loot_ThroughWall", false) then
+        pcall(Features.LootThroughWallTick, dt)
+    end
+end)
+
+task.defer(function()
+    task.wait(1)
+    pcall(function()
+        if Features.FindLootModule then
+            Features.FindLootModule(true)
+        end
+        if Features.ApplyPickupHold then
+            Features.ApplyPickupHold()
+        end
+    end)
+end)
+
+function onUnload()
+    pcall(function()
+        if conn then conn:Disconnect() end
+    end)
+    pcall(function()
+        if pespConn then pespConn:Disconnect() end
+    end)
+    pcall(function()
+        if utilConn then utilConn:Disconnect() end
+    end)
+    pcall(restoreLighting)
+    pcall(function()
+        if folderConnAdded then folderConnAdded:Disconnect() end
+        if folderConnRemoved then folderConnRemoved:Disconnect() end
+    end)
+    pcall(function()
+        for inst in pairs(drawings) do
+            destroyDrawing(inst)
+        end
+    end)
+    pcall(function()
+        for _, d in pairs(playerDraw) do
+            destroyDraw(d)
+        end
+    end)
+    pcall(function()
+        for _, d in pairs(Features._botDraw or botDraw or {}) do
+            destroyDraw(d)
+        end
+    end)
+end
+
+task.spawn(function()
+    local lastHold, lastMult = nil, nil
+    while true do
+        local h = T("Hold_Instant", false)
+        local m = S("Hold_Mult", 1)
+        if h ~= lastHold or m ~= lastMult then
+            lastHold = h
+            lastMult = m
+            pcall(function()
+                if Features.ApplyPickupHold then
+                    Features.ApplyPickupHold()
+                end
+            end)
+        end
+        if T("Util_InfStamina", false) then
+            pcall(function()
+                if Features.ApplyInfStamina then
+                    Features.ApplyInfStamina()
+                end
+            end)
+        end
+        task.wait(0.4)
+    end
+end)
+
+print("[fwter] late ui loaded")
